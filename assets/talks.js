@@ -1,5 +1,15 @@
 const TALKS = [
   {
+    slug: "um-legado-um-agente",
+    date: "2026",
+    title: { pt: "Um Legado, um Agente, uma Prova", en: "One Legacy App, One Agent, One Proof" },
+    summary: {
+      pt: "Introdução ao IBM Bob. Uma migração ao vivo de Java 8 e Java EE 8 para Java 25 e Jakarta EE 11, quebrada em cards verificados por script, mostrando o que o Bob faz e como usá-lo.",
+      en: "An introduction to IBM Bob. A live migration from Java 8 and Java EE 8 to Java 25 and Jakarta EE 11, split into script-checked cards, showing what Bob does and how to use it.",
+    },
+    speakers: "Matheus Oliveira",
+  },
+  {
     slug: "de-ze-ninguem-a-referencia",
     date: "2026",
     title: { pt: "De Zé-Ninguém a Referência", en: "From Nobody to Go-To" },

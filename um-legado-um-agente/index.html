@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um Legado, um Agente, uma Prova</title>
+    <meta
+      name="description"
+      content="Introdução ao IBM Bob: migrando ao vivo um Java EE 8 em Java 8 para Java 25 e Jakarta EE 11. Matheus Oliveira."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="../assets/deck.css" />
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section class="cover">
+          <div class="kicker">Introdução ao IBM Bob</div>
+          <h1>Um legado, um agente, uma <em>prova</em></h1>
+          <p class="sub">Migrando ao vivo um Java EE 8 em Java 8 para Java 25 e Jakarta EE 11.</p>
+          <div class="byline">
+            <span>Matheus Oliveira</span>
+          </div>
+          <aside class="notes">
+            0,5 min. Dizer o título e ir direto para a pergunta. O nome do evento entra só
+            na fala. Antes de subir: Liberty já baixado, JDK 8 e 25 instalados, Bob aberto
+            com a pasta da demo como workspace, make board rodado uma vez. A branch javaee-
+            migration criada a partir do main e publicada, o gh autenticado, e make
+            bob-approvals rodado com o Bob fechado: aprovação automática para edições, make,
+            ./mvnw, git, gh e o shell, para ele seguir trabalhando enquanto eu falo.
+          </aside>
+        </section>
+        <section class="question">
+          <div class="kicker">A pergunta</div>
+          <h2>Quem aqui ainda tem um <em>Java 8</em> em produção?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            1 min. Pedir mão levantada. Depois: e quem tem um plano para sair dele que cabe
+            numa sprint? Normalmente as mãos baixam. Essa distância entre "precisa migrar" e
+            "cabe no tempo que eu tenho" é o assunto da talk.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Quem fala</div>
+          <div class="person">
+            <div class="avatar">
+              <img src="../assets/matheus.jpg" alt="Foto de Matheus Oliveira" />
+              <span class="handle">@omatheusmesmo</span>
+            </div>
+            <div>
+              <h2>Matheus Oliveira</h2>
+              <ul>
+                <li><b>Java &amp; Quarkus</b> na Act | BMW</li>
+                <li><b>Oracle ACE Associate</b></li>
+                <li>Mantenedor do <b>pt.quarkus.io</b></li>
+                <li>Maintainer de triagem do <b>Quarkus LangChain4j</b></li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. Uma frase por linha, sem se alongar. O ponto: eu escrevo Java moderno no dia a
+            dia, e mesmo assim legado aparece. Conferir a bio antes de cada evento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O legado</div>
+          <h2>Um back office escrito como em <em>2018</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>O que ele usa</h3>
+              <ul>
+                <li>EJB, JPA, JAX-RS e JSF no Open Liberty</li>
+                <li>Regras de desconto em JavaScript no Nashorn</li>
+                <li><code>sun.misc.BASE64Encoder</code> e <code>finalize()</code></li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>Por que isso dói em 2026</h3>
+              <ul>
+                <li>O Nashorn saiu do JDK no Java 15</li>
+                <li>O JAXB saiu no Java 11, e o <code>javax</code> virou <code>jakarta</code></li>
+                <li>Plugins de build e o Mockito 1 nem rodam num JDK novo</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. A aplicação é pequena de propósito (faturamento: clientes, notas,
+            desconto por categoria, exportação XML, uma página JSF), mas cada armadilha é
+            real. A esquerda é o que está no código. A direita aparece no clique e responde
+            linha a linha. Ela roda hoje em Java 8 e Java EE 8, no Open Liberty, o runtime
+            open source da IBM. O runtime fica na mesma versão a migração inteira: só mudam
+            as features. Ponte: em vez de explicar tudo antes, o primeiro card começa agora.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 1</div>
+          <h2>O primeiro card entra <em>agora</em>.</h2>
+          <div class="steps">
+            <span>make board</span>
+            <span class="arrow">&rarr;</span>
+            <span>MIG-01 no Plan</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">ler o plano</span>
+            <span class="arrow">&rarr;</span>
+            <span>Agent</span>
+          </div>
+          <p class="sub">Enquanto o Bob trabalha, eu conto quem ele é.</p>
+          <aside class="notes">
+            2,5 min. Sair do deck. No terminal, na javaee-migration: make board, tudo TODO.
+            No Bob, modo Plan, colar o prompt do card MIG-01 e ler o plano em voz alta.
+            Trocar para Agent e deixar rodando. Dizer com todas as letras: eu não sei até
+            onde ele chega hoje, e a talk não depende disso. Voltar ao deck.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O agente</div>
+          <h2>O IBM Bob é um parceiro do <em>ciclo inteiro</em>, não um autocomplete.</h2>
+          <p class="sub">
+            Ele trabalha no seu codebase real: lê, planeja, edita, roda comandos e revisa. No
+            <strong>Bob IDE</strong> e no terminal, com o <strong>Bob Shell</strong>.
+          </p>
+          <aside class="notes">
+            1,5 min. A IBM define o Bob como um parceiro de SDLC que trabalha com codebases reais,
+            dentro do fluxo que você já tem. A diferença para um autocomplete: ele age em tarefas
+            inteiras, com várias etapas, e você aprova o que ele faz. O Bob Shell leva o mesmo
+            assistente para o terminal e para scripts de CI. Fonte: bob.ibm.com/docs, nov/2026.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Por que usar</div>
+          <h2>Faz o trabalho, e deixa você no <em>controle</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>O que ele faz</h3>
+              <ul>
+                <li>Gera, refatora e depura código</li>
+                <li>Responde perguntas sobre o seu codebase</li>
+                <li>Revisa uma branch com <code>/review</code></li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>Como você segue no controle</h3>
+              <ul>
+                <li>Você aprova comandos e edições, ou libera os confiáveis</li>
+                <li>Checkpoints automáticos para voltar atrás</li>
+                <li>Regras e <code>.bobignore</code> dizem como trabalhar e o que não ver</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2,5 min. Esquerda: o que ele entrega. Também escreve docs, automatiza tarefas e cria
+            projetos, mas para esta talk importa entender e mudar código existente. O /review
+            compara uma branch, ou confere se ela cobre uma issue. Direita, no clique: o que faz
+            dar para usar em código de empresa. A aprovação pode ser manual, automática ou mista,
+            com uma lista de comandos confiáveis. Os checkpoints usam git para voltar arquivos a
+            um ponto anterior da tarefa. E a IBM afirma que os prompts não são usados para treino.
+            Fontes: bob.ibm.com/docs, best practices e o post de lançamento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Os modos</div>
+          <h2>Um modo para cada <em>momento</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">Ask</span>
+              <h3>Entender</h3>
+              <p>Explica o código e responde perguntas. Só lê, nunca altera.</p>
+            </div>
+            <div class="card">
+              <span class="num">Plan</span>
+              <h3>Planejar</h3>
+              <p>Analisa o pedido e desenha os passos. Só escreve Markdown e texto.</p>
+            </div>
+            <div class="card">
+              <span class="num">Agent</span>
+              <h3>Executar</h3>
+              <p>Escreve, altera e refatora código, e roda comandos.</p>
+            </div>
+          </div>
+          <p class="sub fragment fade-up">
+            Troque com <strong>Ctrl + .</strong> ou aceite quando o Bob sugerir a troca.
+          </p>
+          <aside class="notes">
+            2 min. A ordem do slide é a ordem de uso numa tarefa nova: entender, planejar,
+            executar. O Plan é o modo mais subestimado: ele não toca no código, então errar ali é
+            barato. No Mac o atalho é Cmd + . e o Bob também pode trocar de modo no meio da
+            tarefa. Os modos são os da documentação de nov/2026; conferir na versão do dia.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Como usar</div>
+          <h2>Do workspace ao pull request, em <em>passos pequenos</em>.</h2>
+          <div class="steps">
+            <span>abrir a pasta</span>
+            <span class="arrow">&rarr;</span>
+            <span>.bob/rules</span>
+            <span class="arrow">&rarr;</span>
+            <span>.bobignore</span>
+            <span class="arrow">&rarr;</span>
+            <span>Plan</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">ler o plano</span>
+            <span class="arrow">&rarr;</span>
+            <span>Agent</span>
+            <span class="arrow">&rarr;</span>
+            <span>revisar</span>
+            <span class="arrow">&rarr;</span>
+            <span>pull request</span>
+          </div>
+          <p class="sub">
+            Dê contexto com <strong>@arquivo</strong>, <strong>@problems</strong> e
+            <strong>@terminal</strong>, não o projeto inteiro.
+          </p>
+          <aside class="notes">
+            2 min. O roteiro das boas práticas oficiais, que é exatamente o da demo. Abrir a pasta
+            certa como workspace, para o Bob achar as regras. Regras curtas: a própria IBM avisa
+            que arquivos de regra longos pioram o resultado. O .bobignore usa a sintaxe do
+            .gitignore. Começar no Plan e ler o plano com calma. Commits pequenos e branches, para
+            o rollback ser barato. Prompts específicos, com exemplo quando der. Mostrar na tela o
+            .bob/rules/migration.md da demo: OpenRewrite primeiro, nunca editar os golden files,
+            nunca usar --add-opens ou -DskipTests.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 2</div>
+          <h2>Onde o Bob <em>está</em>?</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">DONE</span>
+              <h3>Terminou</h3>
+              <p>Rodo o make card, reviso o diff do PR e eu faço o merge.</p>
+            </div>
+            <div class="card">
+              <span class="num">...</span>
+              <h3>Ainda trabalhando</h3>
+              <p>Mostro em que passo ele está e sigo. O próximo Ao vivo retoma.</p>
+            </div>
+            <div class="card">
+              <span class="num">FAIL</span>
+              <h3>Saiu do escopo</h3>
+              <p>Fecho o PR sem merge e descarto a branch. Custa um comando.</p>
+            </div>
+          </div>
+          <p class="sub">Qualquer resposta serve: um card só conta quando o make card diz DONE.</p>
+          <aside class="notes">
+            2,5 min. Voltar ao Bob sem prometer nada antes de olhar a tela. Se o MIG-01
+            terminou: mostrar a saída do make card CARD=MIG-01 até o DONE, abrir o pull request
+            que o Bob abriu contra a javaee-migration, revisar o diff com a plateia e fazer o
+            merge, depois pedir o MIG-02 (Plan, depois Agent). Se ainda não terminou: mostrar
+            o passo atual e seguir com o deck. Se saiu do escopo: fechar o PR sem merge,
+            descartar a branch e contar isso como parte da demo, porque é a prova funcionando.
+          </aside>
+        </section>
+        <section class="answer">
+          <div class="kicker">O problema</div>
+          <h1>Prova.</h1>
+          <p class="sub fragment fade-up">
+            Escrever o código novo é a parte fácil. O difícil é <strong>provar</strong> que nada
+            mudou.
+          </p>
+          <aside class="notes">
+            1 min. O pivô da talk. Um agente escreve código rápido, mas quem assina a migração sou
+            eu. Então a pergunta não é "o agente consegue?", é "como eu sei que ele acertou?".
+            Tudo que vem depois responde a isso.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O método</div>
+          <h2>Antes do agente, a <em>rede</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Testes que fixam o legado</h3>
+              <p>Testes de caracterização e um smoke com respostas gravadas no Java 8.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Cards que começam vermelhos</h3>
+              <p>Cada card tem um script de checagem que falha no legado.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Pronto é um script</h3>
+              <p><code>make card</code> diz DONE, não o agente.</p>
+            </div>
+          </div>
+          <p class="sub fragment fade-up">
+            O agente pode errar. O que ele não pode é errar <strong>sem ninguém ver</strong>.
+          </p>
+          <aside class="notes">
+            2 min. 01: o smoke sobe o Liberty, cria notas para cada regra de desconto, lê em JSON
+            e XML, confere a página JSF e compara com os golden files gravados no Java 8. Os
+            golden files têm um sha256, e o Bob nem enxerga a pasta. 02: red first, todo card
+            falha no main antes de começar. E um card pronto continua pronto, os cards seguintes
+            não podem quebrar ele. 03: o agente dizer "terminei" não conta. Conta o script.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O board</div>
+          <h2>Onze cards, cada um <em>entregável</em>.</h2>
+          <div class="steps">
+            <span>MIG-01 plugins</span>
+            <span>MIG-02 Base64</span>
+            <span>MIG-03 finalize</span>
+            <span>MIG-04 Nashorn</span>
+            <span>MIG-05 JAXB</span>
+            <span class="now">MIG-06 JDK 25</span>
+            <span>MIG-07 JUnit 5</span>
+            <span class="now">MIG-08 Jakarta EE 11</span>
+            <span>MIG-09 records</span>
+            <span>MIG-10 Quarkus</span>
+            <span>MIG-11 Jakarta EE 12</span>
+          </div>
+          <p class="sub">
+            Os cards de Java 8 vêm primeiro. O JDK muda só no MIG-06, o namespace só no MIG-08.
+          </p>
+          <aside class="notes">
+            1,5 min. Os dois destacados são as viradas: JDK 25 e Jakarta EE 11. Tudo antes deles roda
+            ainda no Java 8, então quando algo quebra, quebra por um motivo só. MIG-10 (Quarkus) é
+            stretch. MIG-11 está bloqueado: o Jakarta EE 12 ainda não saiu. Cada card vira uma
+            branch e um pull request para a javaee-migration, como mostra o próximo slide.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O placar</div>
+          <h2>Cada merge já é uma <em>entrega</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3><code>main</code></h3>
+              <p>O legado e as specs. Nunca recebe a migração.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3><code>javaee-migration</code></h3>
+              <p>A migração. Cresce um merge por card.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3><code>mig-NN-*</code></h3>
+              <p>Um card, uma branch, um pull request aberto pelo Bob.</p>
+            </div>
+          </div>
+          <p class="sub">Se o tempo acabar no meio de um card, a javaee-migration fica no último merge, e verde.</p>
+          <aside class="notes">
+            1,5 min. O acordo com a plateia: eu não sei quantos cards o Bob fecha hoje, e
+            não preciso saber. Cada merge deixa a javaee-migration verde, então qualquer
+            ponto de parada é um resultado. Um card no meio do caminho fica na branch dele
+            ou num PR aberto, para terminar depois. Uma migração inteira num prompt só
+            estoura o tempo, e quando falha não diz onde. O main nunca recebe a migração:
+            ele é a entrada da demo, e qualquer pessoa repete tudo a partir dele.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 3</div>
+          <h2>Revisar, fazer o merge, <em>próximo</em>.</h2>
+          <div class="steps">
+            <span>make card</span>
+            <span class="arrow">&rarr;</span>
+            <span>revisar o diff</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">merge</span>
+            <span class="arrow">&rarr;</span>
+            <span>make board</span>
+            <span class="arrow">&rarr;</span>
+            <span>próximo card</span>
+          </div>
+          <p class="sub">O ritmo é sempre o mesmo, e quem decide o que está pronto é o script.</p>
+          <aside class="notes">
+            2 min. Repetir o ciclo com o card que estiver em andamento (pelo roteiro, o
+            MIG-02) e pedir o próximo (o MIG-03). Rodar make board na javaee-migration: os
+            cards que receberam merge aparecem DONE. Se nada fechou desde o último Ao vivo,
+            mostrar onde o Bob está e seguir. Antes de voltar ao deck, avisar: o próximo
+            slide é a armadilha que o MIG-04 esconde.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">A armadilha</div>
+          <h2>Um centavo é uma <em>regressão</em>.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">516,30</span>
+              <span class="label">uma nota SILVER, com 5% de desconto</span>
+            </div>
+            <div class="stat">
+              <span class="figure">25,81</span>
+              <span class="label">o desconto que as notas emitidas têm, calculado em double no JavaScript</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">25,82</span>
+              <span class="label">o que um port "correto" com BigDecimal dá, e o teste pega</span>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. A armadilha favorita. 5% de 516,30 é 25,815. Em decimal exato arredonda para
+            25,82. Mas a regra antiga roda em double no JavaScript, e em double esse valor vira
+            25,81499..., que arredonda para 25,81. Todas as notas emitidas têm 25,81. Um port
+            "limpo" para BigDecimal muda o valor de notas que já existem. O card MIG-04 diz isso
+            com todas as letras, e o teste unitário e o smoke pegam se o Bob ignorar.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 4</div>
+          <h2>Agora, o <em>centavo</em>.</h2>
+          <div class="steps">
+            <span>fechar o card atual</span>
+            <span class="arrow">&rarr;</span>
+            <span>MIG-04 no Plan</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">25,81 no plano?</span>
+            <span class="arrow">&rarr;</span>
+            <span>Agent</span>
+          </div>
+          <p class="sub">Se o Bob ainda não chegou aqui, ele não pula a fila.</p>
+          <aside class="notes">
+            2,5 min. Fechar o card em andamento como nos Ao vivo anteriores (pelo roteiro, o
+            MIG-03). Se der, pedir o MIG-04 no modo Plan e ler o plano procurando o
+            arredondamento: ele percebeu que as notas emitidas têm 25,81? Trocar para Agent
+            e deixar rodando. Se o Bob ainda está num card anterior, o MIG-04 só começa
+            depois do merge dele, e a armadilha fica como exemplo do que o teste pega.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O que a preparação mostrou</div>
+          <h2>Receita primeiro, <em>revisão</em> sempre.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>O que o OpenRewrite acertou</h3>
+              <ul>
+                <li>JUnit 4 para 5 inteiro, em segundos</li>
+                <li><code>javax</code> para <code>jakarta</code> em 19 arquivos</li>
+                <li>Até <code>@ManagedBean</code> para <code>@Named</code></li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>O que precisou de revisão</h3>
+              <ul>
+                <li>Cinco APIs soltas em escopo de compilação, na versão errada</li>
+                <li>O <code>jakartaee-11.0</code> do Liberty não traz XML Binding</li>
+                <li>O Mockito 1 quebra no JDK 25 com um erro que ninguém previu</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Deixar claro: isto é o que eu encontrei ao validar os cards antes da talk, não
+            o que o Bob fez agora. O resultado ao vivo pode ser diferente, e se for, comparar.
+            Esquerda: receitas determinísticas fazem o trabalho repetitivo melhor que qualquer
+            agente. Direita: a receita de Jakarta EE 11 adicionou cinco APIs em escopo compile com
+            versões do EE 10. Sem a feature xmlBinding-4.0, a exportação XML dá HTTP 500 só em
+            runtime, e só o smoke pega. É aqui que o agente mais ajuda: revisar o diff da receita.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 5</div>
+          <h2>O placar é o que o <em>board</em> disser.</h2>
+          <div class="steps">
+            <span>fechar o card atual</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">make board</span>
+            <span class="arrow">&rarr;</span>
+            <span>o que ficou aberto</span>
+          </div>
+          <p class="sub">Um card que não fechou fica no pull request dele. Nada quebra.</p>
+          <aside class="notes">
+            2,5 min. Último retorno ao Bob. Se o MIG-04 terminou: mostrar se o 25,81 foi
+            preservado (o teste unitário e o smoke dizem), revisar e fazer o merge. Depois
+            rodar make board na javaee-migration na frente da plateia: esse é o placar real,
+            seja ele qual for. Não começar card novo daqui para frente. O que estiver no
+            meio fica no PR aberto ou na branch, para eu terminar depois. Guardar o placar
+            para o slide Para levar.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Para levar</div>
+          <h2>Três regras para migrar com um <em>agente</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Prove antes de mudar</h3>
+              <p>Testes que fixam o comportamento, peculiaridades incluídas.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Determinístico primeiro</h3>
+              <p>Receita para o repetitivo, agente para o julgamento.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Cards pequenos e verificáveis</h3>
+              <p>Cada um verde, cada um entregável, cada um um pull request.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. Retomar o "Prova." do começo: as três regras são formas de provar. Fechar com o
+            placar real da demo: quantos cards ficaram DONE. [INSERIR ao vivo: placar.]
+          </aside>
+        </section>
+        <section class="qa">
+          <div class="kicker">Perguntas</div>
+          <h2>Pergunte <em>qualquer coisa</em>.</h2>
+          <ol>
+            <li>O que o Bob errou, e quem percebeu?</li>
+            <li>Quando usar o Plan e quando ir direto para o Agent?</li>
+            <li>Por que não ir direto para o Quarkus?</li>
+          </ol>
+          <aside class="notes">
+            Perguntas de reserva, caso a plateia demore. 1: o que o make card pegou. 2: Plan para
+            tudo que mexe em mais de um arquivo ou tem uma decisão no meio; Agent direto só para
+            mudança pequena e óbvia. 3: Quarkus é o MIG-10, um stretch depois do Jakarta EE 11;
+            trocar de runtime e de namespace juntos misturaria dois motivos de falha.
+          </aside>
+        </section>
+        <section class="qr">
+          <div class="kicker">Links</div>
+          <div class="qr-layout">
+            <div>
+              <h2>Leve o guia <em>para casa</em>.</h2>
+              <p class="sub">Ebook gratuito de open source e o meu trabalho na comunidade, no mesmo lugar.</p>
+              <span class="url">news.omatheusmesmo.dev/links</span>
+              <p class="sub">A demo: <code>github.com/omatheusmesmo/demos</code></p>
+            </div>
+            <div class="qr-code">
+              <img src="../assets/qr-links.svg" alt="QR code para news.omatheusmesmo.dev/links" />
+            </div>
+          </div>
+          <aside class="notes">
+            Deixar na tela durante o Q&amp;A. Dizer o endereço em voz alta e apontar o QR. A página
+            reúne o ebook gratuito (Guia Prático de Open Source, em PT e EN), a mentoria open source
+            e o GitHub com as contribuições. A demo fica no link abaixo, na pasta
+            java/javaee-legacy-modernization, e só aparece no main depois do merge do PR #1. Dizer
+            que qualquer pessoa ou agente pode trabalhar os cards: nada nos scripts depende do Bob.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <a href="../">&larr; talks</a>
+      <span>Um Legado, um Agente, uma Prova</span>
+      <span class="lang"><b>PT</b><a href="en.html">EN</a></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        hash: true,
+        slideNumber: "c/t",
+        transition: "fade",
+        transitionSpeed: "fast",
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>

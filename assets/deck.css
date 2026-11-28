@@ -449,6 +449,21 @@ body {
   color: var(--ember);
 }
 
+/* ---------- Linha de apoio logo depois do título ---------- */
+
+.reveal h2 + .sub {
+  margin-top: 36px;
+}
+
+/* ---------- Código inline: nomes de API, comandos e arquivos ---------- */
+
+.reveal code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--paper);
+  letter-spacing: 0;
+}
+
 /* ---------- Bônus: PR ao vivo ---------- */
 
 .steps {
@@ -580,7 +595,8 @@ body {
 }
 
 .stats + .sub,
-.takeaways + .sub {
+.takeaways + .sub,
+.steps + .sub {
   margin-top: 40px;
   max-width: none;
 }
@@ -607,6 +623,11 @@ body {
   font-size: 24px;
   letter-spacing: 0.04em;
   color: var(--ember);
+}
+
+.qr .url + .sub {
+  margin-top: 28px;
+  font-size: 22px;
 }
 
 .qr .qr-code {

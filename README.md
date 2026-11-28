@@ -21,7 +21,10 @@ site on GitHub Pages: <https://omatheusmesmo.github.io/talks/>
 ├── o-poder-do-foco/    # O Poder do Foco (Matheus Oliveira / Luiz Real)
 │   ├── index.html      # PT
 │   └── en.html         # EN
-└── de-ze-ninguem-a-referencia/  # De Zé-Ninguém a Referência (Matheus Oliveira)
+├── de-ze-ninguem-a-referencia/  # De Zé-Ninguém a Referência (Matheus Oliveira)
+│   ├── index.html      # PT
+│   └── en.html         # EN
+└── um-legado-um-agente/  # Um Legado, um Agente, uma Prova (Matheus Oliveira)
     ├── index.html      # PT
     └── en.html         # EN
 ```
