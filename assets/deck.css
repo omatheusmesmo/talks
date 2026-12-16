@@ -1,32 +1,56 @@
-/* Tema compartilhado dos decks. Base: reveal.js 5.x */
+/* Tema compartilhado dos decks, identidade omatheusmesmo (Torra). Base: reveal.js 5.x */
+
+@font-face {
+  font-family: "Recursive";
+  font-style: normal;
+  font-weight: 300 1000;
+  font-display: swap;
+  src: url(fonts/recursive-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Recursive";
+  font-style: normal;
+  font-weight: 300 1000;
+  font-display: swap;
+  src: url(fonts/recursive-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  --ink: #0d0c0b;
-  --ink-soft: #16130f;
-  --paper: #f4efe6;
-  --muted: rgba(244, 239, 230, 0.52);
-  --ember: #ff5f2e;
-  --ember-dim: rgba(255, 95, 46, 0.18);
-  --line: rgba(244, 239, 230, 0.13);
+  --bg: #1d1922;
+  --panel: #26212c;
+  --line: #463f52;
+  --fg: #ece4f2;
+  --soft: #d6cce0;
+  --dim: #a79db4;
+  --ink: #1d1922;
+  --crema: #ecc58a;
+  --mint: #8fd6bd;
+  --lilac: #b7a6f2;
 
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-body: "Archivo", "Helvetica Neue", Helvetica, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font: "Recursive", ui-monospace, monospace;
+  --var-display: "MONO" 0, "CASL" 0.9;
+  --var-title: "MONO" 0, "CASL" 0.8;
+  --var-prose: "MONO" 0, "CASL" 0.4;
+  --var-mono: "MONO" 1, "CASL" 0.5;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html,
 body {
-  background: var(--ink);
+  background: var(--bg);
 }
 
 .reveal-viewport {
-  background:
-    radial-gradient(120% 90% at 12% 0%, #1c1713 0%, rgba(28, 23, 19, 0) 62%),
-    radial-gradient(90% 70% at 100% 100%, rgba(255, 95, 46, 0.11) 0%, rgba(255, 95, 46, 0) 60%),
-    var(--ink);
+  background: radial-gradient(120% 90% at 0% 0%, #241f2a 0%, rgba(36, 31, 42, 0) 60%), var(--bg);
 }
 
-/* Tinta âmbar de sangria total nos slides de virada (.question / .bonus) */
+/* Virada de cena nos slides .question / .bonus: um brilho crema de sangria total no viewport */
 .reveal-viewport::before {
   content: "";
   position: fixed;
@@ -34,8 +58,8 @@ body {
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.6s ease;
-  background: linear-gradient(115deg, rgba(255, 95, 46, 0.13), rgba(255, 95, 46, 0) 58%);
+  transition: opacity 0.6s var(--ease-out);
+  background: radial-gradient(90% 80% at 100% 100%, rgba(236, 197, 138, 0.12), rgba(236, 197, 138, 0) 65%);
 }
 
 .reveal-viewport:has(section.present.question)::before,
@@ -43,23 +67,11 @@ body {
   opacity: 1;
 }
 
-/* Grão sutil sobre o fundo, para o deck não parecer chapado no projetor */
-.reveal-viewport::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 .reveal {
-  font-family: var(--font-body);
-  color: var(--paper);
+  font-family: var(--font);
+  font-variation-settings: var(--var-prose);
+  color: var(--fg);
   font-weight: 400;
-  letter-spacing: -0.005em;
 }
 
 .reveal .slides {
@@ -79,163 +91,160 @@ body {
 
 .reveal h1,
 .reveal h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.94;
+  font-family: var(--font);
+  font-variation-settings: var(--var-display);
+  font-weight: 900;
+  line-height: 1.02;
   letter-spacing: -0.02em;
   text-transform: none;
   margin: 0;
-  color: var(--paper);
+  color: var(--fg);
+  text-wrap: balance;
 }
 
 .reveal h1 {
-  font-size: 104px;
+  font-size: 84px;
 }
 
 .reveal h2 {
-  font-size: 72px;
+  font-size: 60px;
 }
 
+/* Recursive não tem eixo slnt: a ênfase é a cor, nunca um itálico falso */
 .reveal em {
-  font-style: italic;
-  color: var(--ember);
+  font-style: normal;
+  color: var(--crema);
 }
 
 .reveal p {
-  font-size: 30px;
-  line-height: 1.45;
-  color: var(--muted);
+  font-size: 28px;
+  line-height: 1.5;
+  color: var(--dim);
   margin: 0;
 }
 
 .reveal strong {
-  color: var(--paper);
-  font-weight: 600;
+  color: var(--fg);
+  font-weight: 700;
 }
 
-/* Etiqueta mono no topo de cada slide */
+/* Etiqueta de seção: o prompt do help screen, com a régua até a borda */
 .kicker {
-  font-family: var(--font-mono);
-  font-size: 17px;
+  font-family: var(--font);
+  font-variation-settings: var(--var-mono);
+  font-size: 18px;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ember);
+  color: var(--dim);
   margin-bottom: 34px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+}
+
+.kicker::before {
+  content: "❯";
+  color: var(--mint);
+  letter-spacing: 0;
 }
 
 .kicker::after {
   content: "";
   flex: 1;
-  height: 1px;
+  height: 2px;
   background: var(--line);
 }
 
 .lede {
-  font-size: 34px;
+  font-size: 32px;
   line-height: 1.4;
-  color: var(--paper);
-  max-width: 21ch;
+  color: var(--fg);
+  max-width: 24ch;
 }
 
 .sub {
-  font-size: 26px;
-  color: var(--muted);
+  font-size: 25px;
+  color: var(--dim);
   margin-top: 28px;
-  max-width: 46ch;
+  max-width: 50ch;
 }
 
 /* ---------- Capa ---------- */
 
 .cover h1 {
-  font-size: 128px;
-  max-width: 12ch;
+  font-size: 100px;
+  max-width: 13ch;
 }
 
 .cover .sub {
-  font-size: 30px;
+  font-size: 28px;
   margin-top: 32px;
-  max-width: 34ch;
+  max-width: 40ch;
 }
 
 .byline {
-  margin-top: 64px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
-  font-family: var(--font-mono);
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 2px solid var(--line);
+  font-variation-settings: var(--var-mono);
   font-size: 20px;
-  letter-spacing: 0.06em;
-  color: var(--paper);
+  font-weight: 500;
+  color: var(--fg);
   display: flex;
-  gap: 18px;
+  gap: 16px;
   align-items: baseline;
   flex-wrap: wrap;
 }
 
 .byline .dot {
-  color: var(--ember);
+  color: var(--dim);
 }
 
 .byline .where {
-  color: var(--muted);
+  color: var(--dim);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 15px;
+  margin-left: auto;
 }
 
 /* ---------- Slide de pessoa ---------- */
 
 .person {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: 56px;
   align-items: start;
 }
 
 .person .avatar {
-  position: relative;
-  width: 200px;
+  width: 220px;
   margin-top: 8px;
 }
 
 .person .avatar img {
-  position: relative;
-  z-index: 1;
-  width: 200px;
-  height: 200px;
+  width: 220px;
+  height: 220px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  box-sizing: border-box;
   display: block;
-}
-
-/* Moldura deslocada atrás da foto: profundidade sem pesar no projetor */
-.person .avatar::before {
-  content: "";
-  position: absolute;
-  left: 14px;
-  top: 14px;
-  width: 200px;
-  height: 200px;
-  border: 1px solid var(--ember);
-  border-radius: 4px;
 }
 
 .person .handle {
   display: block;
-  margin-top: 26px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  color: var(--ember);
+  margin-top: 20px;
+  font-variation-settings: var(--var-mono);
+  font-size: 16px;
+  color: var(--dim);
   word-break: break-all;
 }
 
 .person h2 {
-  font-size: 66px;
-  margin-bottom: 30px;
+  font-size: 56px;
+  margin-bottom: 26px;
 }
 
 .person ul {
@@ -245,104 +254,115 @@ body {
 }
 
 .person li {
-  font-size: 27px;
-  line-height: 1.5;
-  color: var(--muted);
-  padding: 13px 0 13px 30px;
-  border-top: 1px solid var(--line);
+  font-size: 25px;
+  line-height: 1.45;
+  color: var(--dim);
+  padding: 12px 0 12px 30px;
+  border-top: 2px solid var(--line);
   position: relative;
 }
 
 .person li:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
 }
 
-.person li::before {
-  content: "";
+.person li::before,
+.duo li::before {
+  content: "-";
   position: absolute;
   left: 0;
-  top: 26px;
-  width: 12px;
-  height: 1px;
-  background: var(--ember);
+  font-variation-settings: var(--var-mono);
+  color: var(--mint);
 }
 
 .person li b {
-  color: var(--paper);
-  font-weight: 600;
+  color: var(--fg);
+  font-weight: 700;
 }
 
 /* ---------- A pergunta ---------- */
 
 .question h2 {
-  font-size: 82px;
-  line-height: 1.02;
-  max-width: 17ch;
+  font-size: 70px;
+  line-height: 1.06;
+  max-width: 18ch;
 }
 
 .question .mark-q {
-  font-family: var(--font-display);
+  font-family: var(--font);
+  font-variation-settings: "MONO" 0, "CASL" 1;
+  font-weight: 1000;
   font-size: 300px;
-  line-height: 0.5;
-  color: var(--ember);
-  opacity: 0.22;
+  line-height: 0.8;
+  color: var(--crema);
+  opacity: 0.16;
   position: absolute;
-  right: 70px;
-  bottom: 40px;
+  right: 80px;
+  bottom: 64px;
   pointer-events: none;
 }
 
 /* ---------- A resposta ---------- */
 
 .answer h1 {
-  font-size: 190px;
-  letter-spacing: -0.04em;
-  color: var(--ember);
+  font-size: 160px;
+  letter-spacing: -0.015em;
+  color: var(--crema);
+  font-variation-settings: "MONO" 0, "CASL" 1;
+  font-weight: 1000;
 }
 
 .answer .sub {
-  font-size: 32px;
-  color: var(--paper);
-  max-width: 30ch;
+  font-size: 30px;
+  color: var(--fg);
+  max-width: 36ch;
   margin-top: 36px;
 }
 
-/* ---------- Lista de takeaways ---------- */
+/* ---------- Cartões: takeaways, colunas e números ---------- */
 
-.takeaways {
+.takeaways,
+.stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 34px;
-  margin-top: 52px;
+  gap: 24px;
+  margin-top: 48px;
 }
 
-.takeaways .card {
-  border-top: 2px solid var(--ember);
-  padding-top: 22px;
+.takeaways .card,
+.stats .stat,
+.duo .col {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 24px 26px 26px;
 }
 
 .takeaways .num {
-  font-family: var(--font-mono);
+  font-variation-settings: var(--var-mono);
   font-size: 15px;
-  letter-spacing: 0.2em;
-  color: var(--ember);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--dim);
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-.takeaways h3 {
-  font-family: var(--font-body);
-  font-size: 27px;
-  font-weight: 600;
-  color: var(--paper);
-  margin: 0 0 12px;
-  line-height: 1.25;
+.takeaways h3,
+.duo h3 {
+  font-family: var(--font);
+  font-variation-settings: var(--var-title);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--fg);
+  margin: 0 0 10px;
+  line-height: 1.2;
   text-transform: none;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
 }
 
 .takeaways p {
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.45;
 }
 
@@ -350,19 +370,20 @@ body {
 
 .reveal .progress {
   height: 3px;
-  color: var(--ember);
+  color: var(--crema);
 }
 
 .reveal .controls {
-  color: var(--muted);
+  color: var(--dim);
 }
 
 .reveal .slide-number {
   background: transparent;
-  font-family: var(--font-mono);
+  font-family: var(--font);
+  font-variation-settings: var(--var-mono);
   font-size: 15px;
-  color: var(--muted);
-  right: 34px;
+  color: var(--dim);
+  right: 140px;
   bottom: 26px;
 }
 
@@ -371,11 +392,11 @@ body {
   left: 34px;
   bottom: 26px;
   z-index: 30;
-  font-family: var(--font-mono);
+  font-family: var(--font);
+  font-variation-settings: var(--var-mono);
   font-size: 14px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(244, 239, 230, 0.3);
+  color: var(--dim);
+  opacity: 0.75;
   display: flex;
   gap: 14px;
   align-items: center;
@@ -385,117 +406,13 @@ body {
   color: inherit;
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .deck-footer a:hover {
-  color: var(--ember);
-  border-bottom-color: var(--ember);
+  color: var(--fg);
+  border-bottom-color: var(--crema);
 }
-
-.reveal .fragment.fade-up {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal .fragment.fade-up.visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media print {
-  .reveal-viewport::after,
-  .deck-footer {
-    display: none;
-  }
-}
-
-/* ---------- Q&A: as golden questions no final ---------- */
-
-.qa ol {
-  list-style: none;
-  counter-reset: q;
-  margin: 44px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0;
-}
-
-.qa li {
-  counter-increment: q;
-  font-family: var(--font-display);
-  font-size: 38px;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--paper);
-  padding: 20px 0 20px 78px;
-  border-top: 1px solid var(--line);
-  position: relative;
-}
-
-.qa li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.qa li::before {
-  content: "0" counter(q);
-  position: absolute;
-  left: 0;
-  top: 28px;
-  font-family: var(--font-mono);
-  font-size: 16px;
-  letter-spacing: 0.1em;
-  color: var(--ember);
-}
-
-/* ---------- Linha de apoio logo depois do título ---------- */
-
-.reveal h2 + .sub {
-  margin-top: 36px;
-}
-
-/* ---------- Código inline: nomes de API, comandos e arquivos ---------- */
-
-.reveal code {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  color: var(--paper);
-  letter-spacing: 0;
-}
-
-/* ---------- Bônus: PR ao vivo ---------- */
-
-.steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 48px;
-}
-
-.steps span {
-  font-family: var(--font-mono);
-  font-size: 21px;
-  padding: 12px 20px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  color: var(--paper);
-  background: rgba(244, 239, 230, 0.03);
-}
-
-.steps span.now {
-  border-color: var(--ember);
-  color: var(--ember);
-}
-
-.steps .arrow {
-  border: none;
-  background: none;
-  color: var(--ember);
-  padding: 12px 0;
-}
-
-/* ---------- Alternador de idioma no rodapé ---------- */
 
 .deck-footer .lang {
   display: inline-flex;
@@ -506,32 +423,128 @@ body {
 }
 
 .deck-footer .lang b {
-  color: var(--ember);
-  font-weight: 500;
+  color: var(--fg);
+  font-weight: 700;
 }
 
-/* ---------- Duas colunas: código x comunidade ---------- */
+.reveal .fragment.fade-up {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: all 0.45s var(--ease-out);
+}
+
+.reveal .fragment.fade-up.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .deck-footer {
+    display: none;
+  }
+}
+
+/* ---------- Q&A: as golden questions no final ---------- */
+
+.qa ol {
+  list-style: none;
+  counter-reset: q;
+  margin: 40px 0 0;
+  padding: 0;
+}
+
+.qa li {
+  counter-increment: q;
+  font-variation-settings: var(--var-title);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--fg);
+  padding: 18px 0 18px 72px;
+  border-top: 2px solid var(--line);
+  position: relative;
+}
+
+.qa li:last-child {
+  border-bottom: 2px solid var(--line);
+}
+
+.qa li::before {
+  content: "0" counter(q);
+  position: absolute;
+  left: 0;
+  top: 26px;
+  font-variation-settings: var(--var-mono);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+/* ---------- Linha de apoio logo depois do título ---------- */
+
+.reveal h2 + .sub {
+  margin-top: 32px;
+}
+
+/* ---------- Código inline: nomes de API, comandos e arquivos ---------- */
+
+.reveal code {
+  font-family: var(--font);
+  font-variation-settings: var(--var-mono);
+  font-size: 0.86em;
+  color: var(--fg);
+}
+
+.reveal p code,
+.reveal li code {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.05em 0.3em;
+}
+
+/* ---------- Bônus: o pipeline em teclas ---------- */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.steps span {
+  font-variation-settings: var(--var-mono);
+  font-size: 20px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 10px;
+  color: var(--fg);
+  background: var(--panel);
+}
+
+.steps span.now {
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+.steps .arrow {
+  border: none;
+  background: none;
+  color: var(--dim);
+  padding: 10px 0;
+}
+
+/* ---------- Duas colunas ---------- */
 
 .duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  margin-top: 42px;
-}
-
-.duo .col {
-  border-top: 2px solid var(--ember);
-  padding-top: 22px;
-}
-
-.duo h3 {
-  font-family: var(--font-body);
-  font-size: 27px;
-  font-weight: 600;
-  color: var(--paper);
-  margin: 0 0 16px;
-  text-transform: none;
-  letter-spacing: 0;
+  gap: 28px;
+  margin-top: 40px;
 }
 
 .duo ul {
@@ -541,63 +554,42 @@ body {
 }
 
 .duo li {
-  font-size: 24px;
-  line-height: 1.5;
-  color: var(--muted);
-  padding: 7px 0 7px 26px;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--dim);
+  padding: 6px 0 6px 26px;
   position: relative;
 }
 
-.duo li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 20px;
-  width: 11px;
-  height: 1px;
-  background: var(--ember);
-}
-
 .duo + .sub {
-  margin-top: 40px;
+  margin-top: 36px;
   max-width: none;
 }
 
 /* ---------- Números: a prova em três cifras ---------- */
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 34px;
-  margin-top: 52px;
-}
-
-.stats .stat {
-  border-top: 2px solid var(--ember);
-  padding-top: 22px;
-}
-
 .stats .figure {
   display: block;
-  font-family: var(--font-display);
-  font-size: 128px;
-  line-height: 0.9;
+  font-variation-settings: var(--var-display);
+  font-weight: 900;
+  font-size: 92px;
+  line-height: 0.95;
   letter-spacing: -0.03em;
-  color: var(--paper);
+  color: var(--fg);
 }
 
 .stats .label {
   display: block;
-  margin-top: 18px;
-  font-size: 22px;
+  margin-top: 14px;
+  font-size: 21px;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--dim);
 }
 
 .stats + .sub,
 .takeaways + .sub,
 .steps + .sub {
-  margin-top: 40px;
+  margin-top: 36px;
   max-width: none;
 }
 
@@ -606,53 +598,48 @@ body {
 .qr .qr-layout {
   display: grid;
   grid-template-columns: 1fr 380px;
-  gap: 72px;
+  gap: 64px;
   align-items: center;
 }
 
 .qr h2 {
-  font-size: 84px;
-  line-height: 1;
-  max-width: 11ch;
+  font-size: 72px;
+  line-height: 1.04;
+  max-width: 12ch;
 }
 
 .qr .url {
   display: block;
-  margin-top: 36px;
-  font-family: var(--font-mono);
+  margin-top: 32px;
+  font-variation-settings: var(--var-mono);
   font-size: 24px;
-  letter-spacing: 0.04em;
-  color: var(--ember);
+  font-weight: 500;
+  color: var(--crema);
 }
 
 .qr .url + .sub {
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 22px;
 }
 
+/* O código fica preto no branco para escanear, dentro de um painel da marca */
 .qr .qr-code {
-  position: relative;
   width: 380px;
-}
-
-/* Moldura deslocada atrás do código, a mesma gramática do avatar */
-.qr .qr-code::before {
-  content: "";
-  position: absolute;
-  left: 14px;
-  top: 14px;
-  width: 380px;
-  height: 380px;
-  border: 1px solid var(--ember);
-  border-radius: 6px;
+  box-sizing: border-box;
+  padding: 18px;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 18px;
 }
 
 .qr .qr-code img {
-  position: relative;
-  z-index: 1;
   display: block;
-  width: 380px;
-  height: 380px;
-  border-radius: 6px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
   background: #fff;
+}
+
+.reveal .slide-number a {
+  text-decoration: none;
 }

@@ -36,6 +36,17 @@ reading the CSS and obvious in a render.
 `<section>` elements and applies predefined classes. Never write per-deck CSS inside a deck file. If
 a talk needs a new layout, add a reusable class to `deck.css` so every future deck inherits it.
 
+The theme follows the omatheusmesmo identity (Torra palette, Recursive as the only family; the
+source of truth is `DESIGN.md` in the brand repo). Colour carries meaning, so keep the roles:
+
+- **Crema** `#ecc58a`: the one highlight per slide (`em`, the `.answer` word, the `.now` step, the
+  `.url`, the progress bar). Nothing decorative is crema.
+- **Mint** `#8fd6bd`: the prompt, so the `❯` before each `.kicker` and the list dashes.
+- **Line** `#463f52` and **Panel** `#26212c`: rules, card frames and keycaps.
+- **Dim** `#a79db4`: supporting text, numbers and labels.
+- Recursive has no italic axis, so emphasis is colour, never a faux italic. Headings use `MONO 0,
+  CASL 0.9` at weight 900; labels and code use `MONO 1`.
+
 The class vocabulary a deck composes from:
 
 | Class | Applies to | Purpose |
@@ -53,7 +64,7 @@ The class vocabulary a deck composes from:
 | `.bonus` | section | closing slide, uses `.steps` for the mono pipeline chips |
 | `.sub` / `.lede` | p | muted supporting line / larger emphasis line |
 | `.fragment.fade-up` | any | reveal-on-click, custom easing defined in `deck.css` |
-| `<em>` | inline | paints a span in the amber accent, used inside every `h1` / `h2` |
+| `<em>` | inline | paints a span in crema, the one highlight per slide, used inside every `h1` / `h2` |
 
 ### Slide geometry
 
@@ -67,7 +78,7 @@ notes plugin behave the same everywhere.
 
 ### The full-bleed accent tint
 
-`.question` and `.bonus` sections deliberately have **no background of their own**. The amber wash is
+`.question` and `.bonus` sections deliberately have **no background of their own**. The crema glow is
 painted by `.reveal-viewport::before` and switched on with
 `:has(section.present.question)` / `:has(section.present.bonus)`. A background set on the section
 itself only fills the 1280x720 slide box and shows visible edges against the viewport.
@@ -122,5 +133,5 @@ there is no workflow file and none is needed.
 
 ## External dependencies
 
-Decks load reveal.js 5.1.0 from jsDelivr and fonts from Google Fonts. Speaker photos are local in
+Decks load reveal.js 5.1.0 from jsDelivr. The only typeface, Recursive, is self-hosted in `assets/fonts/`. Speaker photos are local in
 `assets/`. See the README for how to vendor reveal.js when presenting offline.

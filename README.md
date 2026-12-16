@@ -1,7 +1,7 @@
 # talks
 
 Slide decks for my talks, built with [reveal.js](https://revealjs.com) and published as a static
-site on GitHub Pages: <https://omatheusmesmo.github.io/talks/>
+site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 
 ## Structure
 
@@ -13,6 +13,8 @@ site on GitHub Pages: <https://omatheusmesmo.github.io/talks/>
 │   ├── site.css        # styling for the index pages
 │   ├── talks.js        # TALKS registry (PT + EN) and list renderer, shared by both indexes
 │   ├── deck.css        # shared theme for every deck
+│   ├── fonts/          # Recursive, self-hosted (the only typeface)
+│   ├── m-mark.svg      # favicon
 │   ├── qr-links.svg    # QR code for the closing slide
 │   └── *.jpg           # speaker photos
 ├── demo/               # template: starting point for a new talk
