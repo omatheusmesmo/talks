@@ -52,7 +52,7 @@ The class vocabulary a deck composes from:
 
 | Class | Applies to | Purpose |
 | --- | --- | --- |
-| `.kicker` | div, first child of a section | mono label plus the rule that runs to the right edge |
+| `.kicker` | div, first child of a section | the pane title: a mono `❯ LABEL` set into the top border of the slide frame |
 | `.cover` | section | oversized `h1`, enables the `.byline` block |
 | `.person` | div | speaker slide: `.avatar` (with nested `img` + `.handle`) and a `ul` of credentials |
 | `.answer` | section | one huge word in `h1` plus a `.sub` thesis line |
@@ -71,7 +71,7 @@ The class vocabulary a deck composes from:
 
 Every deck calls `Reveal.initialize` with `width: 1280, height: 720`, so all sizing in `deck.css`
 is in that fixed coordinate space, not viewport units. Reveal scales the whole thing to fit.
-Sections carry `box-sizing: border-box` with `padding: 0 96px`; removing that box-sizing makes every
+Sections carry `box-sizing: border-box` with `padding: 40px 92px 64px`, and `section::before` draws the TUI pane frame inset from the slide edges (the `.deck-footer` is the tmux-style status bar below it); removing that box-sizing makes every
 slide overflow horizontally.
 
 Keep the `Reveal.initialize` config identical across decks so slide numbering, transitions, and the

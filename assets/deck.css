@@ -642,3 +642,193 @@ body {
 .reveal .slide-number a {
   text-decoration: none;
 }
+
+/* ==========================================================================
+   Camada TUI: cada slide é um painel de terminal, com o título na borda,
+   e o rodapé vira a barra de status do tmux. Só CSS: nenhum deck muda.
+   ========================================================================== */
+
+.reveal-viewport {
+  background: var(--bg);
+}
+
+/* O painel: borda de 2px com cantos arredondados, como as caixas do hub */
+.reveal .slides section {
+  padding: 40px 92px 64px;
+}
+
+.reveal .slides section::before {
+  content: "";
+  position: absolute;
+  inset: 22px 0 44px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* O kicker vira o título do painel, assentado na borda superior */
+.kicker {
+  position: absolute;
+  top: 11px;
+  left: 44px;
+  margin: 0;
+  padding: 0 14px;
+  line-height: 24px;
+  background: var(--bg);
+  color: var(--soft);
+}
+
+.kicker::after {
+  content: none;
+}
+
+/* Cursor de bloco, menta (menta é o prompt), piscando no título principal */
+.cover h1::after,
+.answer h1::after,
+.question h2::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.82em;
+  margin-left: 0.12em;
+  vertical-align: -0.06em;
+  background: var(--mint);
+  border-radius: 2px;
+}
+
+.reveal .slides section.present.cover h1::after,
+.reveal .slides section.present.answer h1::after,
+.reveal .slides section.present.question h2::after {
+  animation: om-blink 1.1s steps(1) infinite;
+}
+
+@keyframes om-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Cartões: caixas só de linha, com o rótulo na borda */
+.takeaways .card,
+.stats .stat,
+.duo .col {
+  position: relative;
+  background: transparent;
+  border-radius: 14px;
+  padding: 26px 24px 22px;
+}
+
+.takeaways .num {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  margin: 0;
+  padding: 0 8px;
+  line-height: 20px;
+  background: var(--bg);
+}
+
+.takeaways .num::before {
+  content: "[";
+  color: var(--line);
+}
+
+.takeaways .num::after {
+  content: "]";
+  color: var(--line);
+}
+
+.duo h3 {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  margin: 0;
+  padding: 0 8px;
+  font-size: 22px;
+  line-height: 28px;
+  background: var(--bg);
+}
+
+.duo .col {
+  padding-top: 24px;
+}
+
+/* Q&A numerado como uma lista de opções: [1] [2] [3] */
+.qa li::before {
+  content: "[" counter(q) "]";
+  color: var(--mint);
+  letter-spacing: 0;
+}
+
+/* Barra de status do tmux, de ponta a ponta */
+.deck-footer {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  padding: 0 200px 0 0;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--dim);
+  background: var(--panel);
+  border-top: 2px solid var(--line);
+}
+
+.deck-footer > a:first-child {
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--mint);
+  border: 0;
+}
+
+.deck-footer > a:first-child:hover {
+  color: var(--ink);
+  background: var(--fg);
+}
+
+.deck-footer > span:not(.lang) {
+  color: var(--soft);
+}
+
+.reveal .slide-number {
+  z-index: 31;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  padding: 0 16px;
+  line-height: 34px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--dim);
+}
+
+.reveal .slide-number a {
+  color: inherit;
+}
+
+/* A barra de progresso corre logo acima da barra de status */
+.reveal .progress {
+  bottom: 36px;
+  height: 2px;
+  background: transparent;
+}
+
+.reveal .controls {
+  bottom: 56px;
+  right: 30px;
+  transform: scale(0.8);
+  transform-origin: bottom right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .slides section.present.cover h1::after,
+  .reveal .slides section.present.answer h1::after,
+  .reveal .slides section.present.question h2::after {
+    animation: none;
+  }
+}

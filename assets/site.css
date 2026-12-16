@@ -368,3 +368,32 @@ h1 {
     transition: none;
   }
 }
+
+/* Camada TUI: a lista é um painel com o rótulo assentado na borda */
+.label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin-left: 22px;
+  margin-bottom: -11px;
+  padding: 0 10px;
+  line-height: 22px;
+  background: var(--bg);
+  color: var(--soft);
+}
+
+.label::before {
+  content: "❯ ";
+  color: var(--mint);
+}
+
+.talks {
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 24px;
+}
+
+.talk:last-child::before {
+  content: none;
+}
