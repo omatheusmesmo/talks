@@ -40,7 +40,8 @@ The theme follows the omatheusmesmo identity (Torra palette, Recursive as the on
 source of truth is `DESIGN.md` in the brand repo). Colour carries meaning, so keep the roles:
 
 - **Crema** `#ecc58a`: the one highlight per slide (`em`, the `.answer` word, the `.now` step, the
-  `.url`, the progress bar). Nothing decorative is crema.
+  `.url`, the progress bar). Nothing decorative is crema; the one exception is the faint full-bleed
+  glow behind `.question` and `.bonus`, the scene change.
 - **Mint** `#8fd6bd`: the prompt, so the `❯` before each `.kicker` and the list dashes.
 - **Line** `#463f52` and **Panel** `#26212c`: rules, card frames and keycaps.
 - **Dim** `#a79db4`: supporting text, numbers and labels.
