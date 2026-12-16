@@ -397,3 +397,63 @@ h1 {
 .talk:last-child::before {
   content: none;
 }
+
+/* Modo claro: Paper com Crema Print. Os papéis das cores ficam; só os tons mudam para passar AA no papel */
+:root[data-theme="light"] {
+  --bg: #f4eee6;
+  --panel: #fbf8f3;
+  --line: #bdb0a0;
+  --fg: #1d1922;
+  --soft: #3a3242;
+  --dim: #5e5468;
+  --ink: #fbf8f3;
+  --crema: #8a5a12;
+  --mint: #1f6b55;
+  --lilac: #5a45b0;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.status-keys {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.theme-switch {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.theme-switch span {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+}
+
+:root:not([data-theme="light"]) .theme-switch [data-mode="dark"],
+:root[data-theme="light"] .theme-switch [data-mode="light"] {
+  color: var(--ink);
+  background: var(--crema);
+  border-color: var(--crema);
+}
+
+.theme-switch:hover span,
+.theme-switch:focus-visible span {
+  border-color: var(--crema);
+}

@@ -132,6 +132,18 @@ there is no workflow file and none is needed.
   update these when editing a slide; they are part of the deliverable, not scaffolding.
 - Slides are deliberately sparse. Resist adding bullet points to a slide that has one line on it.
 
+## Light and dark
+
+Every page loads `assets/theme.js` in `<head>`, right after the `theme-color` meta, so the theme is
+set before the first paint. It follows the system until the viewer picks one; the choice is saved
+in `localStorage` (`om-theme`). The switch is a `[data-theme-toggle]` button: in the index status
+bar next to PT/EN, and in each deck footer after the language. In a deck, the T key toggles too.
+
+Light mode only swaps tokens under `:root[data-theme="light"]` in `deck.css` and `site.css`:
+Paper ground, Crema Print (#8a5a12) as the one highlight, darker mint and lilac that pass AA on
+paper. Never hardcode a colour in a slide or rule; use the tokens so both themes keep working.
+A new deck copied from `demo/` already has the script and the button.
+
 ## External dependencies
 
 Decks load reveal.js 5.1.0 from jsDelivr. The only typeface, Recursive, is self-hosted in `assets/fonts/`. Speaker photos are local in

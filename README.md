@@ -13,6 +13,7 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 │   ├── site.css        # styling for the index pages
 │   ├── talks.js        # TALKS registry (PT + EN) and list renderer, shared by both indexes
 │   ├── deck.css        # shared theme for every deck
+│   ├── theme.js        # light/dark switch (system default, saved choice, T key in decks)
 │   ├── fonts/          # Recursive, self-hosted (the only typeface)
 │   ├── m-mark.svg      # favicon
 │   ├── qr-links.svg    # QR code for the closing slide
