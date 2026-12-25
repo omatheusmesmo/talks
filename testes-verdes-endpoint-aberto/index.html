@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Testes verdes, endpoint aberto: descubra o que os seus testes não protegem</title>
+    <meta
+      name="description"
+      content="Descubra quais regras de segurança, validação e transação do seu projeto Quarkus nenhum teste protege, com mutation testing. Matheus Oliveira."
+    />
+
+    <meta name="theme-color" content="#1d1922" />
+
+    <script src="../assets/theme.js"></script>
+    <link rel="icon" href="../assets/m-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="../assets/deck.css" />
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section class="cover wide">
+          <div class="kicker">Quarkus Mutation Testing</div>
+          <h1>Testes verdes, endpoint <em>aberto</em></h1>
+          <p class="sub">Descubra quais regras de segurança, validação e transação os seus testes não protegem.</p>
+          <div class="byline">
+            <span>Matheus Oliveira</span>
+          </div>
+          <aside class="notes">
+            0,5 min. Dizer o título e a promessa: quem ficar até o fim sai sabendo achar, no
+            próprio projeto, as regras que nenhum teste confere. TEMPO. 30 min: slides 1 a 15,
+            depois G, 25, Enter, e seguir até o fim (25 min falando, sobram 5 para perguntas ou
+            para fazer os slides 5, 11 e 12 ao vivo). 45 min: slides 1 a 18, depois G, 25,
+            Enter, com ao vivo e 10 min de perguntas. 60 min: tudo, com ao vivo e 10 min de
+            perguntas. Lightning talk de 10 min: slides 1, 2, 4, 5, 6, 11, 12 e o último.
+          </aside>
+        </section>
+        <section class="question">
+          <div class="kicker">A pergunta</div>
+          <h2>Quem aqui tem um teste que espera um <em>403</em>?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            1 min. Pedir mão levantada. Depois: e em todos os endpoints protegidos? Testar o 200
+            é natural, porque é o caso que a gente quer que funcione. O 403 é o caso que a
+            anotação existe para garantir.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Quem fala</div>
+          <div class="person">
+            <div class="avatar">
+              <img src="../assets/matheus.jpg" alt="Foto de Matheus Oliveira" />
+              <span class="handle">@omatheusmesmo</span>
+            </div>
+            <div>
+              <h2>Matheus Oliveira</h2>
+              <ul>
+                <li><b>Java &amp; Quarkus</b> na Act | BMW</li>
+                <li><b>Oracle ACE Associate</b></li>
+                <li>Criador e mantenedor do <b>Quarkus Mutation Testing</b></li>
+                <li>Mantenedor de outras 4 extensões do <b>Quarkiverse</b>: Vault, Bucket4j, Discord4J e Snappy</li>
+                <li>Mantenedor do <b>pt.quarkus.io</b></li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            0,5 min. Uma frase por linha. Dizer com clareza que eu escrevi a ferramenta de que
+            vou falar, então vou mostrar também o que ela não faz. Conferir a bio antes de cada
+            evento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O código</div>
+          <h2>Uma linha protege este <em>endpoint</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>OrderResource</h3>
+              <pre class="code">@GET
+<b class="now">@RolesAllowed("admin")</b>
+public List&lt;String&gt; orders() {
+    return List.of("coffee", "milk");
+}</pre>
+            </div>
+            <div class="col">
+              <h3>OrderResourceTest</h3>
+              <pre class="code">@Test
+@TestSecurity(user = "ana",
+              roles = "admin")
+void adminSeesTheOrders() {
+    given().get("/orders")
+        .then().statusCode(200);
+}</pre>
+            </div>
+          </div>
+          <aside class="notes">
+            1,5 min. Ler o endpoint e o teste em voz alta. O teste é bom: entra como admin e
+            espera 200. O outro teste da classe, que não está no slide, cobre um @NotBlank.
+            Cobertura deste método: 100%. Perguntar: o que acontece com esse teste se a linha
+            destacada sumir num merge ou numa refatoração?
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Sem a anotação</div>
+          <h2>Apaguei a linha. Os testes <em>passaram</em>.</h2>
+          <pre class="code"><i>$</i> sed -i '/@RolesAllowed/d' OrderResource.java
+<i>$</i> mvn test
+
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+<b>BUILD SUCCESS</b></pre>
+          <p class="sub fragment fade-up">Agora <code>/orders</code> responde para <strong>qualquer pessoa</strong>.</p>
+          <aside class="notes">
+            1,5 min. Esta é a saída real do exemplo, com a linha apagada. Deixar um silêncio
+            depois do BUILD SUCCESS e só então clicar. Nenhum erro de compilação, nenhum teste
+            vermelho, e a cobertura continua em 100%. Se for ao vivo, fazer aqui.
+            Ao vivo, em demos/quarkus/mutation-testing: make delete-rule test. Rodar make story
+            antes do evento, com rede.
+          </aside>
+        </section>
+        <section class="answer">
+          <div class="kicker">O problema</div>
+          <h1>Verde.</h1>
+          <p class="sub fragment fade-up">Verde diz que os testes passaram. Quem diz o que eles <strong>deixaram de olhar</strong>?</p>
+          <aside class="notes">
+            1 min. O pivô da talk. Cobertura mede quais linhas rodaram, e uma anotação nem é uma
+            linha que roda. Ponte: existe uma técnica antiga para testar os testes.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Mutation testing</div>
+          <h2>Estrague de propósito e veja quem <em>percebe</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Mutante</h3>
+              <p>A sua aplicação com uma mudança pequena, feita de propósito.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Morto</h3>
+              <p>Um teste falhou. Ele protege aquele comportamento.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Sobreviveu</h3>
+              <p>Tudo passou. Se alguém fizer essa mudança amanhã, ninguém vê.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1,5 min. Explicar pelo exemplo: apagar o @RolesAllowed é um mutante, e ele
+            sobreviveu. O vocabulário é invertido e confunde: teste falhando é a boa notícia. A
+            ideia vem dos anos 70 e no mundo Java a ferramenta de referência é o PIT.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O que já existe</div>
+          <h2>O PIT muda o código.<br />O Quarkus lê <em>anotações</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>PIT</h3>
+              <ul>
+                <li>Muda condições, retornos e chamadas</li>
+                <li>Olha para o corpo dos métodos</li>
+                <li>Pega o <code>&gt;</code> que devia ser <code>&gt;=</code></li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>Quarkus Mutation Testing</h3>
+              <ul>
+                <li>Tira uma regra declarada por vez</li>
+                <li>Roda dentro dos seus <code>@QuarkusTest</code></li>
+                <li>Pega o <code>@RolesAllowed</code> que ninguém testa</li>
+              </ul>
+            </div>
+          </div>
+          <p class="sub">Os dois se somam, e os relatórios cabem num só <code>mutations.xml</code>.</p>
+          <aside class="notes">
+            2 min. Falar bem do PIT: ele é a base disso tudo. O PIT muda bytecode dos métodos, e
+            o Quarkus resolve essas anotações no build, então apagar uma delas não é um mutante
+            do PIT. Se perguntarem: a Arcmutate tem um plugin comercial para Spring que remove
+            anotações de segurança e algumas de validação. Para Quarkus é esta extensão.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O que ela tira</div>
+          <h2>As regras que você só <em>declara</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">acesso</span>
+              <h3>Quem pode entrar</h3>
+              <p><code>@RolesAllowed</code>, <code>@Authenticated</code>, <code>@PermissionsAllowed</code> e permissões HTTP da configuração.</p>
+            </div>
+            <div class="card">
+              <span class="num">dados</span>
+              <h3>O que é aceito e salvo</h3>
+              <p><code>@NotBlank</code>, <code>@Valid</code> e o resto do Jakarta Validation, e <code>@Transactional</code>.</p>
+            </div>
+            <div class="card">
+              <span class="num">cdi</span>
+              <h3>O que envolve a chamada</h3>
+              <p><code>@CacheResult</code> e os seus próprios interceptor bindings.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1,5 min. Uma pergunta por card. Acesso: existe um teste com outro papel? Dados:
+            existe um teste com valor em branco, e um que falha no meio e confere o rollback?
+            CDI: algum teste percebe se o cache parar de funcionar? Cada um é um mutante.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Como usar</div>
+          <h2>Uma dependência, uma <em>propriedade</em>.</h2>
+          <pre class="code">&lt;dependency&gt;
+  &lt;groupId&gt;io.quarkiverse.mutationtesting&lt;/groupId&gt;
+  &lt;artifactId&gt;quarkus-mutation-testing&lt;/artifactId&gt;
+  &lt;version&gt;<b>0.1.1</b>&lt;/version&gt;
+  &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+
+<i>$</i> mvn test <b class="now">-Dquarkus.mutation-testing.enabled=true</b></pre>
+          <aside class="notes">
+            1 min. Escopo test: não vai para a aplicação empacotada. Não tem plugin, goal novo
+            nem teste para reescrever. Funciona com Maven e Gradle, em Java 21 e Quarkus 3.40 ou
+            mais novo. Conferir a última versão no Maven Central antes do evento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O relatório</div>
+          <h2>Agora alguém <em>percebeu</em>.</h2>
+          <pre class="code">Mutation testing: 2 mutants, 1 killed, <b>1 survived</b>, 0 undecided, ...
+
+<b class="now">No test notices when OrderResource#orders
+is no longer @RolesAllowed.</b>
+Reached by: OrderResourceTest</pre>
+          <p class="sub">Ele diz a regra, o método e a classe de teste que já <strong>chega lá</strong>.</p>
+          <aside class="notes">
+            1,5 min. Saída real do mesmo exemplo, com a linha final cortada em duas para caber.
+            O mutante morto é o @NotBlank, porque a classe tem um teste que manda um item em
+            branco. O sobrevivente é o da pergunta do começo. Reached by é o lugar mais provável
+            para o teste que falta.
+            Ao vivo: make reset mutants.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O teste que faltava</div>
+          <h2>Um teste e o buraco <em>fecha</em>.</h2>
+          <pre class="code">@Test
+@TestSecurity(user = "bia", roles = "user")
+void otherRolesDoNotSeeTheOrders() {
+    given().get("/orders").then().statusCode(<b class="now">403</b>);
+}
+
+Mutation testing: 2 mutants, <b>2 killed</b>, 0 survived, 0 undecided, ...</pre>
+          <aside class="notes">
+            1 min. Rodar de novo e mostrar 2 killed. A partir daqui, se alguém apagar o
+            @RolesAllowed, o build fica vermelho no mesmo dia. O ganho fica no teste novo, que
+            roda sempre, com ou sem a extensão ligada.
+            Ao vivo: make missing-test mutants, ou digitar o teste. No fim, make reset.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Por dentro</div>
+          <h2>A aplicação sobe <em>uma vez</em> só.</h2>
+          <div class="steps">
+            <span>testes sem mutante</span>
+            <span class="arrow">&rarr;</span>
+            <span>quem chega em qual método</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">liga um mutante</span>
+            <span class="arrow">&rarr;</span>
+            <span>só os testes que chegam lá</span>
+            <span class="arrow">&rarr;</span>
+            <span>testes sem mutante</span>
+          </div>
+          <p class="sub">A última volta acha os testes que não passam duas vezes, para eles não decidirem nada.</p>
+          <aside class="notes">
+            2 min. O jeito óbvio, apagar a anotação, compilar e subir tudo de novo, custou de 8
+            a 17 segundos por mutante no protótipo. Aqui o Quarkus sobe uma vez e a regra é
+            desligada em execução. No @RolesAllowed, por exemplo, a verificação de segurança é
+            envolvida por outra que a pula enquanto aquele mutante está ativo. O passo destacado
+            se repete para cada mutante. Um teste que depende de sobra de dados da rodada
+            anterior aparece como undecided, não como morto.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Quanto custa</div>
+          <h2>Cabe no build de <em>todo dia</em>.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">200</span>
+              <span class="label">mutantes numa aplicação com 360 testes</span>
+            </div>
+            <div class="stat">
+              <span class="figure">12 s</span>
+              <span class="label">a mais no <code>mvn test</code>, no pior caso medido</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">60 ms</span>
+              <span class="label">por mutante, no máximo</span>
+            </div>
+          </div>
+          <p class="sub">Aplicação gerada, sem banco de dados, numa máquina só, em 17/12/2026. É ordem de grandeza.</p>
+          <aside class="notes">
+            1,5 min. Sem mutantes o mvn test levou de 12 a 14 segundos, com 200 mutantes de 22 a
+            24. A aplicação com 1800 testes e 1000 mutantes foi de 23 para 51 e 52 segundos. Dá
+            de 30 a 60 ms por mutante. Ser honesto: é uma aplicação gerada, pequena e sem banco.
+            Os dados e como repetir estão em measurements/ no repositório.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Numa aplicação real</div>
+          <h2>13 mil testes, e ainda assim <em>quatro</em> buracos.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">36</span>
+              <span class="label"><code>@Transactional</code> desligados, um por vez</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">17</span>
+              <span class="label">sobreviveram, 13 deles em métodos que só leem</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">4</span>
+              <span class="label">gravam no banco, e nenhum teste vê a transação sumir</span>
+            </div>
+          </div>
+          <p class="sub">Projeto open source com 13.072 testes, medido com o protótipo da extensão.</p>
+          <aside class="notes">
+            2 min. O melhor dado da talk. Um projeto muito bem testado, e mesmo assim quatro
+            métodos que gravam perderiam a transação sem nenhum teste falhar. Os 13 que só leem
+            são os prováveis equivalentes: a extensão hoje marca esses casos à parte. Dizer que
+            os números são do protótipo, de antes da 0.1.0. É o ThrillhouseBot: avisar o autor
+            antes de citar o nome no palco. Fonte: measurements/prototype.md.
+            [30 MIN: daqui, apertar G, digitar 25 e Enter.]
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Outra regra</div>
+          <h2>Este teste confere que o dinheiro <em>chega</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>TransferService</h3>
+              <pre class="code"><b class="now">@Transactional</b>
+public void transfer(String from,
+        String to, int amount) {
+    accounts.add(from, -amount);
+    accounts.add(to, amount);
+}</pre>
+            </div>
+            <div class="col">
+              <h3>TransferServiceTest</h3>
+              <pre class="code">@Test
+void moneyArrives() {
+    service.transfer("ana", "bia", 30);
+    assertEquals(70, balance("ana"));
+    assertEquals(30, balance("bia"));
+}</pre>
+            </div>
+          </div>
+          <aside class="notes">
+            [BLOCO OPCIONAL, começa aqui] 2 min. A mesma história com outra regra, e ligada ao
+            slide anterior: um @Transactional que ninguém confere. O teste é bom e passa.
+            Perguntar: o que ele não confere? No slide, balance é accounts.balance, encurtado
+            para caber.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Ao vivo</div>
+          <h2>O mutante aponta o que <em>falta</em>.</h2>
+          <pre class="code"><i>$</i> make mutants LAB=transaction
+
+Mutation testing: 1 mutants, 0 killed, <b>1 survived</b>, 0 undecided, ...
+<b class="now">No test notices when TransferService#transfer
+is no longer @Transactional.</b></pre>
+          <aside class="notes">
+            2,5 min. Em demos/quarkus/mutation-testing. Rodar e ler a frase. Antes de avançar,
+            perguntar à plateia que teste mataria este mutante. Quase sempre alguém diz: um que
+            falha no meio. Se o ao vivo falhar, a saída está no slide.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O teste que faltava</div>
+          <h2>Sem a transação, 30 <em>somem</em>.</h2>
+          <pre class="code">@Test
+void nothingMovesWhenTheTargetDoesNotExist() {
+    assertThrows(IllegalArgumentException.class,
+            () -&gt; service.transfer("ana", "nobody", 30));
+    assertEquals(100, balance("ana"));
+}
+
+sem @Transactional:  <b class="now">expected: &lt;100&gt; but was: &lt;70&gt;</b></pre>
+          <aside class="notes">
+            1,5 min. Ao vivo: make missing-test mutants LAB=transaction, e o mutante morre. A
+            última linha é a saída real do teste novo com a anotação apagada: o dinheiro sai da
+            Ana e não chega a ninguém. No fim, make reset. [45 MIN: daqui, apertar G, digitar 25
+            e Enter.]
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Os outros resultados</div>
+          <h2>Nem todo mutante morre ou <em>sobrevive</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">no coverage</span>
+              <h3>Ninguém chega lá</h3>
+              <p>Nenhum teste chama o método. Escreva o primeiro, ou deixe a classe de fora.</p>
+            </div>
+            <div class="card">
+              <span class="num">undecided</span>
+              <h3>O teste não repete</h3>
+              <p>Ele também falha sem o mutante na segunda vez. Conserte o teste antes.</p>
+            </div>
+            <div class="card">
+              <span class="num">likely equivalent</span>
+              <h3>Tanto faz</h3>
+              <p>Um <code>@Transactional</code> que não fez trabalho nenhum. Fica fora da nota.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. É o slide que evita a frustração da primeira rodada. No coverage costuma ser
+            o maior número num projeto legado, e é informação boa. Undecided aponta teste que
+            depende de sobra de dados. Likely equivalent só existe para @Transactional. Tem
+            ainda not run, quando a rodada tem limite, e not switched, quando a extensão não
+            consegue desligar a regra.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Por dentro</div>
+          <h2>Cada regra tem o seu <em>interruptor</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">acesso</span>
+              <h3>A verificação é pulada</h3>
+              <p>Um <code>SecurityCheck</code> embrulha o original e o ignora naquele método.</p>
+            </div>
+            <div class="card">
+              <span class="num">validação</span>
+              <h3>A violação é descartada</h3>
+              <p>Tudo é validado, e só a resposta da regra mutada fica de fora.</p>
+            </div>
+            <div class="card">
+              <span class="num">transação</span>
+              <h3>O método roda sem ela</h3>
+              <p>Dois interceptors, antes e depois do original, tiram o método da transação dele.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Para a plateia que gosta do como. O ponto comum: o Quarkus resolve tudo no
+            build, então não dá para apagar a anotação com a aplicação no ar. O que dá é pôr um
+            interruptor onde a regra age, e ele só liga para o mutante ativo. Nas permissões
+            HTTP, o próprio Quarkus confere a requisição com uma política montada sem aquela
+            permissão.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Uma lição do protótipo</div>
+          <h2>Sete mutantes mortos eram <em>falsos</em>.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">26</span>
+              <span class="label">mortos na primeira rodada completa do projeto real</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">7</span>
+              <span class="label">errados: o teste falharia de novo com ou sem o mutante</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">19</span>
+              <span class="label">mortos de verdade</span>
+            </div>
+          </div>
+          <p class="sub">Quatro testes só passavam na primeira vez. Hoje a extensão roda tudo de novo, sem mutante, no fim.</p>
+          <aside class="notes">
+            2 min. A história de bastidor. Uma ferramenta que cobra os testes dos outros precisa
+            desconfiar do próprio resultado. Contadores e entregas que a aplicação já tinha
+            visto faziam o teste falhar na segunda vez, e isso parecia um mutante morto. É daí
+            que vem o undecided. Fonte: measurements/prototype.md.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Pull request</div>
+          <h2>No PR, só o que <em>mudou</em>.</h2>
+          <pre class="code">- uses: actions/checkout@v5
+  with:
+    fetch-depth: 0
+- run: &gt;
+    mvn -B test
+    -Dquarkus.mutation-testing.enabled=true
+    <b class="now">-Dquarkus.mutation-testing.scope=changed</b>
+    -Dquarkus.mutation-testing.changed.base=origin/${{ github.base_ref }}</pre>
+          <aside class="notes">
+            1,5 min. O fetch-depth: 0 é obrigatório: sem o histórico não dá para comparar com a
+            branch principal. O guia tem um passo a mais, que escreve os sobreviventes no resumo
+            do job. Limite conhecido: as permissões HTTP da configuração não são filtradas pelo
+            scope=changed.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Com um agente</div>
+          <h2>O agente escreve o teste. O mutante <em>confere</em>.</h2>
+          <div class="steps">
+            <span>getMutants</span>
+            <span class="arrow">&rarr;</span>
+            <span>getMutantDetails</span>
+            <span class="arrow">&rarr;</span>
+            <span>escreve o teste</span>
+            <span class="arrow">&rarr;</span>
+            <span>runMutant</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">killed</span>
+          </div>
+          <p class="sub">São ferramentas de <strong>Dev MCP</strong>. “Passou” deixa de ser a prova: a prova é o mutante <strong>morrer</strong>.</p>
+          <aside class="notes">
+            2 min. Um agente pedido para aumentar a cobertura escreve teste que passa. Pedido
+            para matar um mutante, ele precisa escrever o teste que faz diferença, e a
+            conferência não depende dele. Com o quarkus dev no ar, qualquer cliente MCP enxerga
+            essas ferramentas. Pré-requisito no próximo slide.
+          </aside>
+        </section>
+        <section class="bonus">
+          <div class="kicker">Dev mode</div>
+          <h2>Uma tecla, todos os <em>mutantes</em>.</h2>
+          <div class="steps">
+            <span>quarkus dev</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">m</span>
+            <span class="arrow">&rarr;</span>
+            <span>Dev UI</span>
+            <span class="arrow">&rarr;</span>
+            <span>escolher um mutante</span>
+            <span class="arrow">&rarr;</span>
+            <span>rodar só ele</span>
+          </div>
+          <p class="sub">Para isso, troque o escopo <code>test</code> por <code>provided</code>. A extensão continua <strong>fora</strong> do pacote de produção.</p>
+          <aside class="notes">
+            3 min se for ao vivo, 1 se for só contar. Ao vivo: make dev, esperar subir, apertar
+            m, e abrir a Dev UI com d para ver o resultado, que não sai no terminal. Com escopo
+            test o quarkus dev não carrega a extensão: não aparece na Dev UI, a tecla m não
+            existe e o agente não vê as ferramentas. Com provided carrega, e o pacote de
+            produção sai sem ela. Testado no Maven com a 0.1.1 em 24/12/2026; no Gradle não
+            testei. O guia ainda só fala do escopo test. [BLOCO OPCIONAL, termina aqui]
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Por que usar</div>
+          <h2>O que o time <em>ganha</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>O teste que falta, com nome</h3>
+              <p>Em vez de uma porcentagem, o método e a regra que ninguém confere.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Refatorar sem medo</h3>
+              <p>Se uma anotação sumir num merge, algum teste reclama.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Um review melhor</h3>
+              <p>O PR mostra quais regras novas chegaram sem teste.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1,5 min. Este é o slide para quem decide se o time adota. 01: cobertura diz quanto,
+            isto diz o quê. 02: vale mais em upgrade, migração e refatoração grande, e também
+            para código escrito por agente, que costuma vir com testes do caminho feliz. 03:
+            puxa o próximo slide.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Onde encaixa</div>
+          <h2>Do dev mode ao <em>pull request</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">dev mode</span>
+              <h3>Enquanto você escreve</h3>
+              <p>Com escopo <code>provided</code>, a tecla <code>m</code> roda todos os mutantes.</p>
+            </div>
+            <div class="card">
+              <span class="num">pull request</span>
+              <h3>Só o que mudou</h3>
+              <p><code>scope=changed</code> compara com a branch principal.</p>
+            </div>
+            <div class="card">
+              <span class="num">ci</span>
+              <h3>Com um limite</h3>
+              <p><code>fail-under=80</code> quebra o build quando a nota cai.</p>
+            </div>
+          </div>
+          <p class="sub">Por padrão um sobrevivente <strong>não</strong> quebra o build. Você decide quando apertar.</p>
+          <aside class="notes">
+            1,5 min. Conselho de adoção: começar no pull request com scope=changed, sem
+            fail-under, e só ler os sobreviventes por umas semanas. As propriedades têm o
+            prefixo quarkus.mutation-testing. Também existem ferramentas de Dev MCP, então um
+            assistente pode listar os sobreviventes e conferir se o teste que ele escreveu mata
+            o mutante. O que for intencional se suprime com @SuppressMutant e um motivo.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Sem maquiagem</div>
+          <h2>O que ela <em>ainda</em> não faz.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>Fica de fora</h3>
+              <ul>
+                <li><code>@Retry</code>, <code>@Fallback</code> e o resto de fault tolerance</li>
+                <li>Métodos com o mesmo nome na classe</li>
+                <li>Constraints que você mesmo criou</li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>Pede de você</h3>
+              <ul>
+                <li>Testes que passam duas vezes seguidas</li>
+                <li>Uma JVM só para os testes</li>
+                <li>Paciência: ela é experimental</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            1,5 min. Esta parte dá credibilidade, não pular. É a versão 0.1.1, e a configuração
+            ainda pode mudar. Conferir o milestone 0.2.0 antes do evento e tirar daqui o que já
+            saiu. Se for fazer ao vivo com a 0.1.1: não usar rerunFailingTestsCount do Surefire,
+            porque o rerun zera o relatório, e evitar métodos sobrecarregados com interceptor
+            binding. Isso está na fila de correção.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Para levar</div>
+          <h2>Amanhã, em <em>uma</em> classe.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Escolha a que mais dói</h3>
+              <p>A classe em que um acesso indevido vira incidente.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Rode e leia</h3>
+              <p><code>include-classes</code> limita a rodada a ela.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Escreva um teste</h3>
+              <p>O do sobrevivente que você menos gostaria de explicar.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. Voltar à pergunta do começo: quem tem um teste que espera um 403? Pedir uma
+            coisa só: rodar numa classe e contar o que apareceu. Issue com caso real é a
+            contribuição que o projeto mais precisa agora.
+          </aside>
+        </section>
+        <section class="qa">
+          <div class="kicker">Perguntas</div>
+          <h2>Pergunte <em>qualquer coisa</em>.</h2>
+          <ol>
+            <li>Isso substitui o PIT?</li>
+            <li>Todo sobrevivente é um problema?</li>
+            <li>A extensão muda a minha aplicação em produção?</li>
+          </ol>
+          <aside class="notes">
+            Perguntas de reserva. 1: não, um olha o corpo dos métodos e o outro as regras
+            declaradas, dá para usar os dois. 2: não, um @Transactional num método que só lê
+            pode não mudar nada; suprimir com um motivo. 3: não, com escopo test ela não entra
+            no pacote, e as trocas só existem na aplicação de teste.
+          </aside>
+        </section>
+        <section class="qr pair">
+          <div class="kicker">Links</div>
+          <h2>Use hoje, <em>contribua</em> amanhã.</h2>
+          <div class="qr-pair">
+            <div class="card">
+              <img src="../assets/qr-mutation-testing.svg" alt="QR code para github.com/quarkiverse/quarkus-mutation-testing" />
+              <h3>A extensão</h3>
+              <span class="url">github.com/quarkiverse/quarkus-mutation-testing</span>
+            </div>
+            <div class="card">
+              <img src="../assets/qr-links.svg" alt="QR code para news.omatheusmesmo.dev/links" />
+              <h3>Meu guia gratuito de open source</h3>
+              <span class="url">news.omatheusmesmo.dev/links</span>
+            </div>
+          </div>
+          <p class="sub">A demo desta talk: <code>github.com/omatheusmesmo/demos</code></p>
+          <aside class="notes">
+            Deixar na tela durante as perguntas. Esquerda: o repositório da extensão, com o link
+            da documentação oficial (docs.quarkiverse.io/quarkus-mutation-testing). Pedir
+            estrela, issue e relato de uso, nessa ordem de facilidade. Direita: o ebook Guia
+            Prático de Open Source, em PT e EN, do primeiro commit à comunidade. A ponte: quem
+            quiser corrigir uma issue desta extensão e nunca contribuiu, começa por ele. Na
+            mesma página estão a newsletter e a mentoria.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <a href="../">&larr; talks</a>
+      <span>Testes verdes, endpoint aberto</span>
+      <span class="lang"><b>PT</b><a href="en.html">EN</a></span>
+      <button class="theme-switch" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"><span data-mode="dark">escuro</span><span data-mode="light">claro</span></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        hash: true,
+        slideNumber: "c/t",
+        transition: "fade",
+        transitionSpeed: "fast",
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>

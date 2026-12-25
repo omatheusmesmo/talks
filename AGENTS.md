@@ -53,7 +53,7 @@ The class vocabulary a deck composes from:
 | Class | Applies to | Purpose |
 | --- | --- | --- |
 | `.kicker` | div, first child of a section | the pane title: a mono `❯ LABEL` set into the top border of the slide frame |
-| `.cover` | section | oversized `h1`, enables the `.byline` block; add `.long` when it has more than six words |
+| `.cover` | section | oversized `h1`, enables the `.byline` block; add `.wide` when the title has a long word, such as an API name, or `.long` when it has more than six words |
 | `.person` | div | speaker slide: `.avatar` (with nested `img` + `.handle`) and a `ul` of credentials |
 | `.answer` | section | one huge word in `h1` plus a `.sub` thesis line |
 | `.question` | section | the turning-point question, with a giant `.mark-q` glyph |
@@ -64,6 +64,7 @@ The class vocabulary a deck composes from:
 | `.code` | pre | code or terminal output, alone or inside a `.duo` column: `b` stands out, `b.now` is the crema highlight, `i` is the mint prompt |
 | `.qr` | section | closing take-home: `.qr-layout` with text and `.url` on the left, `.qr-code` with the SVG on the right |
 | `.shot` | section | screenshot slide: `.shot-layout` with text on the left and a `.screen` on the right, holding one `img` per theme (`data-mode="dark"` and `data-mode="light"`) |
+| `.qr.pair` | section | closing with two destinations: a `.qr-pair` with two `.card`, each an SVG code, an `h3` and a `.url` |
 | `.bonus` | section | closing slide, uses `.steps` for the mono pipeline chips |
 | `.sub` / `.lede` | p | muted supporting line / larger emphasis line |
 | `.fragment.fade-up` | any | reveal-on-click, custom easing defined in `deck.css` |

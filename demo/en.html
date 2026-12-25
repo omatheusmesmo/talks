@@ -113,6 +113,18 @@
           <p class="sub">Source and date of the data.</p>
         </section>
 
+        <!-- CODE: pre.code. b stands out, b.now is the crema of the slide, i is the terminal prompt -->
+        <section>
+          <div class="kicker">The code</div>
+          <h2>Code and <em>terminal</em>.</h2>
+          <pre class="code">@GET
+<b class="now">@RolesAllowed("admin")</b>
+public List&lt;Order&gt; orders()
+
+<i>$</i> mvn test
+<b>BUILD SUCCESS</b></pre>
+        </section>
+
         <section class="shot">
           <div class="kicker">The screen</div>
           <div class="shot-layout">
@@ -139,6 +151,24 @@
             </div>
             <div class="qr-code">
               <img src="../assets/qr-links.svg" alt="QR code for example.dev/links" />
+            </div>
+          </div>
+        </section>
+
+        <!-- QR PAIR: two destinations in the closing, one .card for each -->
+        <section class="qr pair">
+          <div class="kicker">Two links</div>
+          <h2>Two codes, <em>two</em> destinations.</h2>
+          <div class="qr-pair">
+            <div class="card">
+              <img src="../assets/qr-links.svg" alt="QR code" />
+              <h3>The project</h3>
+              <span class="url">example.dev/project</span>
+            </div>
+            <div class="card">
+              <img src="../assets/qr-links.svg" alt="QR code" />
+              <h3>The material</h3>
+              <span class="url">example.dev/links</span>
             </div>
           </div>
         </section>

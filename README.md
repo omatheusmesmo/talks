@@ -18,6 +18,7 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 │   ├── m-mark.svg      # favicon
 │   ├── qr-*.svg        # QR codes for the closing slides
 │   ├── qlawkus/        # console screenshots, one dark and one light each
+│   ├── qr-mutation-testing.svg  # QR code to the Quarkus Mutation Testing repository
 │   └── *.jpg           # speaker photos
 ├── demo/               # template: starting point for a new talk
 │   ├── index.html      # PT
@@ -31,7 +32,10 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 ├── de-ze-ninguem-a-referencia/  # De Zé-Ninguém a Referência (Matheus Oliveira)
 │   ├── index.html      # PT
 │   └── en.html         # EN
-└── um-legado-um-agente/  # Um Legado, um Agente, uma Prova (Matheus Oliveira)
+├── um-legado-um-agente/  # Um Legado, um Agente, uma Prova (Matheus Oliveira)
+│   ├── index.html      # PT
+│   └── en.html         # EN
+└── testes-verdes-endpoint-aberto/  # Testes verdes, endpoint aberto (Matheus Oliveira)
     ├── index.html      # PT
     └── en.html         # EN
 ```

@@ -179,6 +179,11 @@ body {
   max-width: 13ch;
 }
 
+/* Capa com uma palavra longa no título, como um nome de API */
+.cover.wide h1 {
+  max-width: none;
+}
+
 /* Título que passa de seis palavras */
 .cover.long h1 {
   font-size: 78px;
@@ -692,6 +697,61 @@ body {
   font-size: 20px;
   background: none;
   border: 0;
+}
+
+/* Dois códigos lado a lado, quando o fechamento tem dois destinos */
+.qr .qr-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+.qr-pair .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.qr.pair h2 {
+  font-size: 56px;
+  max-width: none;
+}
+
+.qr-pair img {
+  display: block;
+  width: 270px;
+  height: 270px;
+  margin: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.qr-pair h3 {
+  font-family: var(--font);
+  font-variation-settings: var(--var-title);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg);
+  margin: 20px 0 0;
+}
+
+.qr .qr-pair .url {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.reveal .qr-pair + .sub {
+  margin-top: 28px;
+  font-size: 22px;
+  max-width: none;
 }
 
 .reveal pre.code + .sub {

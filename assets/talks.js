@@ -13,6 +13,19 @@ const TALKS = [
     speakers: "Matheus Oliveira",
   },
   {
+    slug: "testes-verdes-endpoint-aberto",
+    date: "2026",
+    title: {
+      pt: "Testes verdes, endpoint aberto: descubra o que os seus testes não protegem",
+      en: "Green Tests, Open Endpoint: Find Out What Your Tests Do Not Protect",
+    },
+    summary: {
+      pt: "Apague um @RolesAllowed e veja os testes continuarem verdes. Com mutation testing no Quarkus, você sai sabendo achar as regras que ninguém testa e escrever o teste que falta.",
+      en: "Delete a @RolesAllowed and watch the tests stay green. With mutation testing on Quarkus, you leave knowing how to find the rules that nobody tests and write the missing test.",
+    },
+    speakers: "Matheus Oliveira",
+  },
+  {
     slug: "um-legado-um-agente",
     date: "2026",
     title: { pt: "Um Legado, um Agente, uma Prova", en: "One Legacy App, One Agent, One Proof" },
