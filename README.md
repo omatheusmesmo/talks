@@ -18,9 +18,13 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 │   ├── m-mark.svg      # favicon
 │   ├── qr-*.svg        # QR codes for the closing slides
 │   ├── qlawkus/        # console screenshots, one dark and one light each
+│   ├── selfmat-nes/    # the live machine (Java in WebAssembly), its game and an emulator screenshot
 │   ├── qr-mutation-testing.svg  # QR code to the Quarkus Mutation Testing repository
 │   └── *.jpg           # speaker photos
 ├── demo/               # template: starting point for a new talk
+│   ├── index.html      # PT
+│   └── en.html         # EN
+├── um-computador-dentro-do-java/  # Um Computador Dentro do Java (Matheus Oliveira), com o computador em machine/
 │   ├── index.html      # PT
 │   └── en.html         # EN
 ├── seu-agente-sem-entregar-as-chaves/  # Seu Agente de IA em Java, sem Entregar as Chaves de Casa (Matheus Oliveira)

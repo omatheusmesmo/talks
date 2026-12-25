@@ -66,6 +66,8 @@ The class vocabulary a deck composes from:
 | `.shot` | section | screenshot slide: `.shot-layout` with text on the left and a `.screen` on the right, holding one `img` per theme (`data-mode="dark"` and `data-mode="light"`) |
 | `.qr.pair` | section | closing with two destinations: a `.qr-pair` with two `.card`, each an SVG code, an `h3` and a `.url` |
 | `.bonus` | section | closing slide, uses `.steps` for the mono pipeline chips |
+| `.lab` | div | two columns for the live machine: text and controls on the left, a `.crt` screen on the right; `.wide` gives the room to the left column. See "The live machine" |
+| `.keys` / `.bytes` / `.plugs` / `.bits` + `.meanings` / `.registers` / `.listing` / `.moments` / `canvas.plot` / `.live-count` | inside a `.lab` or alone | the controls and displays of the live machine |
 | `.sub` / `.lede` | p | muted supporting line / larger emphasis line |
 | `.fragment.fade-up` | any | reveal-on-click, custom easing defined in `deck.css` |
 | `<em>` | inline | paints a span in crema, the one highlight per slide, used inside every `h1` / `h2` |
@@ -79,6 +81,30 @@ slide overflow horizontally.
 
 Keep the `Reveal.initialize` config identical across decks so slide numbering, transitions, and the
 notes plugin behave the same everywhere.
+
+### The live machine
+
+`assets/live-machine.js` runs a real NES emulator inside the slides: Java classes compiled to WebAssembly
+(`assets/selfmat-nes/machine.js` and `machine.js.wasm`) playing a game made for the talk (`piu.nes`). Load it with
+a classic script after `Reveal.initialize`. There is one machine: every slide that uses it starts with a fresh
+cartridge, and the script does nothing in speaker view or over `file://`, where the still picture stays.
+
+| Attribute | Where | Effect |
+| --- | --- | --- |
+| `data-machine` | section | turns the machine on: `play`, `step` (CPU), `beam` (screen), `trace` (one press of A) or `bits` (no game) |
+| `data-pace` | section | starting speed: instructions per second in `step`, seconds per frame in `beam` |
+| `data-screen` | canvas in `.crt` | the picture; `data-screen="beam"` darkens what was not drawn yet |
+| `data-memory` / `data-wave` | canvas `.plot` | the 2 KB of memory (click to change a byte) / the sound |
+| `data-byte`, `data-ram`, `data-step` | li in `.bytes` | minus and plus for a byte of the game (symbols of `piu.asm`) or of memory (hex) |
+| `data-plug` | button in `.plugs` | unplugs `picture`, `sound`, `clock` or `pad` |
+| `data-action` | button | `reset`, `step`, `pace`, `goto`, `sound`, `follow`, `measure`, `crash` |
+| `data-register`, `data-listing`, `data-variable`, `data-cycles`, `data-beam`, `data-moment`, `data-speed`, `data-poked` | any | live values |
+
+Clicking the screen plays (arrows and space); Esc, a click outside or a slide change gives the keyboard back to
+reveal. PageUp and PageDown always reach reveal, so the clicker works.
+
+The outputs are committed, so the site still has no build step. To change the game or the Java side, edit
+`um-computador-dentro-do-java/machine/` and run its `build.sh`, which explains what it needs.
 
 ### The full-bleed accent tint
 

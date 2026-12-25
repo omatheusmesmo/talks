@@ -1,5 +1,15 @@
 const TALKS = [
   {
+    slug: "um-computador-dentro-do-java",
+    date: "2026",
+    title: { pt: "Um Computador Dentro do Java", en: "A Computer Inside Java" },
+    summary: {
+      pt: "Como um computador funciona, com um de verdade ligado dentro dos slides. A plateia muda bytes, congela a CPU e trava a máquina, até descobrir que ela é Java, em WebAssembly.",
+      en: "How a computer works, with a real one running inside the slides. The audience changes bytes, freezes the CPU and crashes the machine, until they find out it is Java, in WebAssembly.",
+    },
+    speakers: "Matheus Oliveira",
+  },
+  {
     slug: "seu-agente-sem-entregar-as-chaves",
     date: "2026",
     title: {

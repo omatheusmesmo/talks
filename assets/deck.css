@@ -652,10 +652,6 @@ body {
   background: #fff;
 }
 
-.reveal .slide-number a {
-  text-decoration: none;
-}
-
 /* ---------- Bloco de código e saída de terminal ---------- */
 
 .reveal pre.code {
@@ -752,6 +748,10 @@ body {
   margin-top: 28px;
   font-size: 22px;
   max-width: none;
+}
+
+.reveal .slide-number a {
+  text-decoration: none;
 }
 
 .reveal pre.code + .sub {
@@ -1022,4 +1022,362 @@ body {
 :root[data-theme="light"] .theme-switch [data-mode="light"] {
   color: var(--fg);
   font-weight: 700;
+}
+
+/* ---------- Laboratório: a máquina viva (assets/live-machine.js) ao lado do texto ---------- */
+
+.lab {
+  display: grid;
+  grid-template-columns: 1fr 512px;
+  gap: 48px;
+  align-items: center;
+}
+
+.lab.wide {
+  grid-template-columns: 1fr 340px;
+  gap: 40px;
+}
+
+.reveal .lab h1 {
+  font-size: 76px;
+  max-width: none;
+}
+
+.reveal .lab h2 {
+  font-size: 44px;
+}
+
+.reveal .lab .sub {
+  font-size: 22px;
+  line-height: 1.45;
+  margin-top: 20px;
+}
+
+/* A tela do console: a imagem parada fica por baixo até a máquina ligar */
+.crt {
+  position: relative;
+  aspect-ratio: 256 / 240;
+  overflow: hidden;
+  cursor: pointer;
+  background: #000 url(selfmat-nes/piu.png) center / 100% 100%;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  image-rendering: pixelated;
+}
+
+.crt canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.crt.playing {
+  border-color: var(--mint);
+}
+
+.crt.crashed::after {
+  content: attr(data-crash);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 28px;
+  white-space: pre-wrap;
+  text-align: center;
+  font-variation-settings: var(--var-mono);
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--fg);
+  background: var(--panel);
+}
+
+/* Teclas de controle, da mesma família dos passos do bônus */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.keys button,
+.bytes button,
+.bits button {
+  font-family: var(--font);
+  font-variation-settings: var(--var-mono);
+  font-size: 18px;
+  font-weight: 500;
+  padding: 8px 16px;
+  color: var(--fg);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.keys button:hover,
+.bytes button:hover,
+.bits button:hover {
+  border-color: var(--dim);
+}
+
+.keys button:active,
+.bytes button:active,
+.bits button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  margin-bottom: 2px;
+}
+
+.keys button[aria-pressed="true"],
+.bits button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.keys button:disabled {
+  color: var(--dim);
+  cursor: wait;
+}
+
+/* Bytes que a plateia muda: nome, menos, valor, mais */
+.reveal .bytes {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.bytes li {
+  display: grid;
+  grid-template-columns: 1fr auto 74px auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  font-size: 23px;
+  color: var(--soft);
+  border-top: 2px solid var(--line);
+}
+
+.bytes li:last-child {
+  border-bottom: 2px solid var(--line);
+}
+
+.bytes output {
+  text-align: center;
+  font-variation-settings: var(--var-mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--crema);
+}
+
+/* As peças do computador: cada uma é uma tomada */
+.plugs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.plugs button {
+  text-align: left;
+  font-size: 21px;
+  padding: 14px 18px;
+}
+
+.plugs button small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+.plugs button[aria-pressed="false"] {
+  border-style: dashed;
+  color: var(--dim);
+}
+
+/* A listagem do programa e os registradores da CPU */
+.reveal pre.code.listing {
+  margin-top: 22px;
+  padding: 16px 20px;
+  font-size: 18px;
+  line-height: 1.55;
+  overflow: hidden;
+  color: var(--dim);
+}
+
+.registers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.registers div {
+  padding: 6px 4px 8px;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+
+.registers .full {
+  grid-column: 1 / -1;
+}
+
+.registers dt {
+  font-variation-settings: var(--var-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.registers dd {
+  margin: 0;
+  font-variation-settings: var(--var-mono);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.registers dd.changed {
+  color: var(--crema);
+}
+
+/* Mapa da memória e onda do som */
+.lab canvas.plot {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 22px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.lab canvas.plot[data-memory] {
+  cursor: crosshair;
+}
+
+/* Um byte lido de seis jeitos */
+.bits {
+  display: flex;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.bits button {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.meanings {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.meanings div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 18px 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.meanings b {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  width: 100%;
+  font-variation-settings: var(--var-mono);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.meanings span {
+  font-size: 17px;
+  color: var(--dim);
+}
+
+.meanings [data-as="color"] {
+  width: 74px;
+  margin: 6px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+
+.meanings [data-as="dots"] {
+  grid-template-columns: repeat(8, 14px);
+  gap: 2px;
+}
+
+.meanings [data-as="dots"] i {
+  height: 14px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.meanings [data-as="dots"] i.on {
+  background: var(--crema);
+}
+
+.reveal [data-meanings] + .sub {
+  margin-top: 32px;
+}
+
+/* O caminho de um botão, com o instante de cada passo */
+.reveal .moments {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+}
+
+.moments li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  padding: 11px 0;
+  font-size: 23px;
+  color: var(--dim);
+  border-top: 2px solid var(--line);
+  transition: color 0.3s var(--ease-out);
+}
+
+.moments li:last-child {
+  border-bottom: 2px solid var(--line);
+}
+
+.moments li.on {
+  color: var(--fg);
+}
+
+.moments b {
+  font-variation-settings: var(--var-mono);
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.moments li:last-child b {
+  color: var(--crema);
+}
+
+/* Um número vivo do tamanho de uma resposta */
+.live-count {
+  display: block;
+  margin-top: 40px;
+  font-variation-settings: var(--var-mono);
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.reveal .live-count + .sub {
+  margin-top: 8px;
 }

@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A Computer Inside Java</title>
+    <meta
+      name="description"
+      content="How a computer works, with a real one running inside the slides: an NES emulator in Java, compiled to WebAssembly. Matheus Oliveira."
+    />
+
+    <meta name="theme-color" content="#1d1922" />
+
+    <script src="../assets/theme.js"></script>
+    <link rel="icon" href="../assets/m-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="../assets/deck.css" />
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section class="cover" data-machine="play">
+          <div class="kicker">How computers work</div>
+          <div class="lab">
+            <div>
+              <h1>A computer inside <em>Java</em></h1>
+              <p class="sub">A talk that you can break.</p>
+              <div class="byline">
+                <span>Matheus Oliveira</span>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+            </div>
+          </div>
+          <aside class="notes">
+            0.5 min. The chick plays alone while the room fills up. Explain nothing: if they ask, "in a moment". Total length: about 52 min plus questions. To fit in 45, skip the demonstration of the application (5 min) and the slide about the record. Before going on: use Chrome with an internet connection (the slides load reveal.js from the network; to present without it, follow the README), click once on the page to allow sound, test the sound of the room, and have the desktop application ready with homebrew games. Never show a commercial ROM. How to play on any slide with the screen: click it, arrows to walk, space to jump, Esc to give the keyboard back to the slides. The clicker (PageUp and PageDown) always works. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section class="question">
+          <div class="kicker">The question</div>
+          <h2>You press <em>A</em>. The chick jumps. What happened in between?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            1 min. Ask for guesses, and how long it takes. Keep the guesses: the measured answer shows up at the end of the first half. Almost everyone here can code the jump; almost nobody can tell where the button goes until it becomes light.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Who is speaking</div>
+          <div class="person">
+            <div class="avatar">
+              <img src="../assets/matheus.jpg" alt="Photo of Matheus Oliveira" />
+              <span class="handle">@omatheusmesmo</span>
+            </div>
+            <div>
+              <h2>Matheus Oliveira</h2>
+              <ul>
+                <li><b>Java &amp; Quarkus</b> at Act | BMW</li>
+                <li><b>Oracle ACE Associate</b></li>
+                <li>Maintainer of <b>pt.quarkus.io</b></li>
+                <li>Triage maintainer of <b>Quarkus LangChain4j</b></li>
+                <li>Maintainer of 4 <b>Quarkiverse</b> extensions: Vault, Bucket4j, Discord4J and Snappy</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. The point: my day job is Java backend, far away from hardware. This project was the way back to it. Check the bio before each event.
+          </aside>
+        </section>
+
+        <section data-machine="play">
+          <div class="kicker">The parts</div>
+          <div class="lab">
+            <div>
+              <h2>Every computer is a handful of parts. <em>Unplug one.</em></h2>
+              <div class="keys plugs">
+                <button type="button" data-plug="picture" aria-pressed="true">Video<small>draws the screen</small></button>
+                <button type="button" data-plug="sound" aria-pressed="true">Sound<small>five voices</small></button>
+                <button type="button" data-plug="clock" aria-pressed="true">Heartbeat<small>says: the frame is over</small></button>
+                <button type="button" data-plug="pad" aria-pressed="true">Controller<small>eight buttons</small></button>
+              </div>
+              <div class="keys">
+                <button type="button" data-action="sound" aria-pressed="false">listen</button>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Action: press "listen" and unplug one part at a time, asking first what will happen. Without video the music goes on: the game does not know that nobody is watching. Without the heartbeat everything freezes, although the CPU keeps running at full speed: it is waiting for a call that never comes. Plug everything back before moving on. Video, sound and heartbeat are real writes to addresses of the console; the controller one pulls the wire. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section class="answer">
+          <div class="kicker">Act 1: numbers</div>
+          <h1>24,592</h1>
+          <p class="sub">numbers from 0 to 255. That is the whole game: art, music, rules and gravity.</p>
+          <aside class="notes">
+            1 min. It is the exact size of the game file, in bytes: 16 of label, 16,384 of program and 8,192 of art. Smaller than almost any photo on a phone. The sentence that sets up the next slide: if everything is a number, we can change one.
+          </aside>
+        </section>
+
+        <section data-machine="play">
+          <div class="kicker">Act 1: numbers</div>
+          <div class="lab">
+            <div>
+              <h2>Change a number, <em>change the world</em>.</h2>
+              <ul class="bytes">
+                <li data-byte="SKY_COLOR"><span>color of the sky</span></li>
+                <li data-byte="GRAVITY" data-step="10"><span>gravity</span></li>
+                <li data-byte="JUMP_FORCE"><span>strength of the jump</span></li>
+                <li data-byte="SPEED_RIGHT SPEED_LEFT"><span>speed</span></li>
+              </ul>
+              <div class="keys">
+                <button type="button" data-action="crash">one wrong number</button>
+                <button type="button" data-action="reset">new cartridge</button>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+            </div>
+          </div>
+          <aside class="notes">
+            3 min. Say that the numbers are in hexadecimal, the way hardware people write them: from 00 to FF, which is 255. Action: let the audience give the orders. Sky down to 0F becomes night. Gravity at 10 becomes the Moon. Strength of the jump: decrease to F8 to jump higher, because it is a negative number. Invite someone to play with the gravity of the Moon. Then press "one wrong number": it replaces an instruction with a byte that does not exist, and the computer really crashes. "New cartridge" fixes it. Nobody changed code: we changed numbers inside it, while it was running. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section data-machine="bits">
+          <div class="kicker">Act 1: numbers</div>
+          <h2>The same byte, <em>six truths</em>.</h2>
+          <div data-meanings="169">
+            <div class="bits" data-bits></div>
+            <div class="meanings">
+              <div><b data-as="number"></b><span>number</span></div>
+              <div><b data-as="java"></b><span>Java byte</span></div>
+              <div><b data-as="letter"></b><span>letter</span></div>
+              <div><b data-as="color"></b><span>color</span></div>
+              <div><b data-as="dots"></b><span>drawing</span></div>
+              <div><b data-as="instruction"></b><span>order</span></div>
+            </div>
+          </div>
+          <p class="sub">The number does not know what it is. The reader decides.</p>
+          <aside class="notes">
+            2 min. Action: switch bits on and off. 169 is the order LDA, "load a number". Build 65 (01000001) to get the letter A. Stop at the Java byte: 169 becomes -87, because Java reads the first bit as a sign. It is the trap that shows up most in an emulator written in Java, and the cure is one operation: value & 0xFF. The order shown comes from the table of the emulator itself.
+          </aside>
+        </section>
+
+        <section data-machine="step">
+          <div class="kicker">Act 2: the processor</div>
+          <div class="lab wide">
+            <div>
+              <h2>The CPU does <em>one thing at a time</em>.</h2>
+              <pre class="code listing" data-listing="9"></pre>
+              <div class="keys">
+                <button type="button" data-action="step">one step</button>
+                <button type="button" data-action="pace" value="4">4 per second</button>
+                <button type="button" data-action="pace" value="2000">2 thousand</button>
+                <button type="button" data-action="pace" value="60000">60 thousand</button>
+                <button type="button" data-action="goto" value="jump">go to the jump</button>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+              <dl class="registers">
+                <div><dt>A</dt><dd data-register="A">00</dd></div>
+                <div><dt>X</dt><dd data-register="X">00</dd></div>
+                <div><dt>Y</dt><dd data-register="Y">00</dd></div>
+                <div><dt>SP</dt><dd data-register="SP">FF</dd></div>
+                <div class="full"><dt>WHERE AM I (PC)</dt><dd data-register="PC">C000</dd></div>
+              </dl>
+            </div>
+          </div>
+          <aside class="notes">
+            4 min. The most important slide of the first half. Action: "one step" several times, reading the comment of the line out loud. Fetch, understand, do, next: that is all a CPU does. Show the number changing in register A. Then raise the speed: at 4 per second nothing seems to happen; at 60 thousand the chick crawls. The real machine does around half a million per second. "Go to the jump" skips to the jump routine. This is the real program of the game: 364 instructions. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Act 2: the processor</div>
+          <h2>What if each beat lasted <em>one second</em>?</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">3 s</span>
+              <span class="label">to fetch a number from memory</span>
+            </div>
+            <div class="stat">
+              <span class="figure">8 h</span>
+              <span class="label">to build a single frame of the game</span>
+            </div>
+            <div class="stat">
+              <span class="figure">21 d</span>
+              <span class="label">for the chick to live one second</span>
+            </div>
+          </div>
+          <p class="sub">The NES beats 1,789,773 times per second. Your laptop, a few billion.</p>
+          <aside class="notes">
+            1.5 min. The math: an LDA of a variable takes 3 cycles; a frame has 29,780 cycles, 8 hours and 16 minutes; a second has 1,789,773 cycles, 20.7 days. Let the silence work after the third number.
+          </aside>
+        </section>
+
+        <section data-machine="play">
+          <div class="kicker">Act 3: memory</div>
+          <div class="lab wide">
+            <div>
+              <h2>All the game knows <em>fits here</em>.</h2>
+              <canvas class="plot" data-memory width="1280" height="640" role="img" aria-label="Map of the 2048 bytes of memory, changing live"></canvas>
+              <p class="sub">2,048 bytes. Lit is what has just changed. Click to break one: <code data-poked>$0000</code></p>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+              <ul class="bytes">
+                <li data-ram="0013" data-step="32"><span>seeds</span></li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            3 min. Each little square is a byte. The first row never stops: those are the variables, height, speed, buttons. Further down, at the start of the ninth row, is the list of sprites that goes to the video. Action: raise the seeds and watch the score change: that is how many cheat codes work. The button shows hexadecimal: 32 there is 050 on the score. Then let someone choose where to click. Clicking near the end of the eighth row hits the stack, and the game may crash: clicking the screen inserts a new cartridge. For Java people: there are no objects, types or collector, only addresses. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Act 3: memory</div>
+          <h2>Not every address is <em>memory</em>.</h2>
+          <pre class="code"><b>$0000</b>  memory      keeps what you wrote
+<b>$2001</b>  video       wrote 0? the screen goes dark
+<b>$4015</b>  sound       wrote 0? silence
+<b class="now">$4016  controller  reading here is asking: "is it pressed?"</b>
+<b>$C000</b>  cartridge   wrote? nobody heard it</pre>
+          <p class="sub">The program can only read and write. The rest is who is on the other end of the wire.</p>
+          <aside class="notes">
+            2 min. This is the idea that ties everything together: to talk to any part, the CPU uses the same two orders, read and write. The plugs from the beginning were exactly this. Your computer still does it: the graphics card is a set of addresses. The cartridges of some games had chips that listened to writes at $8000: that is how huge games fit in a small console.
+          </aside>
+        </section>
+
+        <section data-machine="beam" data-pace="10">
+          <div class="kicker">Act 4: time</div>
+          <div class="lab">
+            <div>
+              <h2>The screen is <em>one dot</em> at a time.</h2>
+              <p class="sub">The whole screen never exists. There is a running dot, and a slow eye.</p>
+              <p class="sub"><code data-beam></code></p>
+              <div class="keys">
+                <button type="button" data-action="pace" value="300">1 frame in 5 min</button>
+                <button type="button" data-action="pace" value="10">in 10 s</button>
+                <button type="button" data-action="pace" value="1">in 1 s</button>
+                <button type="button" data-action="pace" value="0.05">20 per second</button>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen="beam" width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+            </div>
+          </div>
+          <aside class="notes">
+            3 min. Action: start at 10 seconds, switch to 5 minutes to see the dot move, and go up until the picture looks whole. The NES had no room to store a screen: it decides the color of each dot at the moment the dot goes by, 5.4 million times per second. For each beat of the CPU, the video draws three dots. From line 241 on there is an invisible pause: that is where the heartbeat rings, and it is the only place where the game can touch the video without breaking the picture. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section data-machine="play">
+          <div class="kicker">Act 4: time</div>
+          <div class="lab wide">
+            <div>
+              <h2>Sound is a number that <em>cannot sit still</em>.</h2>
+              <canvas class="plot" data-wave width="1280" height="560" role="img" aria-label="Live wave of the sound of the game"></canvas>
+              <p class="sub">44,100 numbers per second, one after the other, push the air of this room.</p>
+              <div class="keys">
+                <button type="button" data-action="sound" aria-pressed="false">listen</button>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Action: press "listen". The steps are real: the chip can only make square, triangle and noise waves. The wide step is the melody, the ramp is the bass. Click the screen and jump to see the tweet show up in the wave. The numbers leave the emulator and go straight to the speaker. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section data-machine="trace">
+          <div class="kicker">The answer</div>
+          <div class="lab">
+            <div>
+              <h2>From finger to light, <em>measured</em>.</h2>
+              <ul class="moments">
+                <li><span>the CPU asks: is it pressed?</span><b data-moment="0"></b></li>
+                <li><span>the height changes in memory</span><b data-moment="1"></b></li>
+                <li><span>the list of sprites changes</span><b data-moment="2"></b></li>
+                <li><span>the heartbeat takes it to the video</span><b data-moment="3"></b></li>
+                <li><span>the first dot lights up</span><b data-moment="4"></b></li>
+              </ul>
+              <div class="keys">
+                <button type="button" data-action="follow">press A</button>
+              </div>
+            </div>
+            <div>
+              <div class="crt"><canvas data-screen width="256" height="240" role="img" aria-label="The game PIU running on the machine of the slide"></canvas></div>
+            </div>
+          </div>
+          <aside class="notes">
+            3 min. The climax of the first half. Recall the guesses from the beginning, and only then press the button. The times are measured on the spot by the machine, and shown in slow motion: about 9 ms, 9.5, 9.6, 26 and 38 ms. The computing takes two tenths of a millisecond. The rest is waiting: for the time to ask, for the time when the video can be touched, and for the beam to reach the height of the chick. Tell the story again with the parts: controller, CPU, memory, heartbeat, video. If the machine does not start, the still picture stays: tell the story with it.
+          </aside>
+        </section>
+
+        <section class="question">
+          <div class="kicker">The turn</div>
+          <h2>You have been breaking a computer this whole talk. <em>Where</em> is it?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            1 min. Let the audience guess: a video, JavaScript, a ready made emulator from the internet. Correct nobody. The pause is worth the next slide.
+          </aside>
+        </section>
+
+        <section class="answer" data-machine="play">
+          <div class="kicker">The turn</div>
+          <h1>Java.</h1>
+          <p class="sub">The classes of the emulator, compiled to WebAssembly, inside this page.</p>
+          <span class="live-count" data-cycles></span>
+          <p class="sub">CPU beats that Java has imitated since the cover</p>
+          <aside class="notes">
+            1.5 min. Press and be quiet. The counter is real and keeps rising. GraalVM did the translation: the same bytecode that runs on the JVM became a WebAssembly module. I compared the picture dot by dot and the total of beats against the JVM: equal. The JavaScript of the page only paints the screen and hands over the keyboard. If the machine does not start, the counter stays empty: tell it anyway.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Act 5: Java</div>
+          <h2>A processor is <em>a switch</em>.</h2>
+          <pre class="code">return <b>switch (mnemonic)</b> {
+    case LDA -&gt; lda(address);   <i>load</i>
+    case STA -&gt; sta(address);   <i>store</i>
+    case ADC -&gt; adc(address);   <i>add</i>
+    case BNE -&gt; bne(address);   <i>if not zero, jump</i>
+    <b class="now">// delete a case: the project does not compile</b>
+};</pre>
+          <p class="sub">The enum has one entry for each instruction. The compiler checks that I wrote them all.</p>
+          <aside class="notes">
+            2 min. The code is shortened; the names are from the project. A switch that returns a value over an enum, without default, must cover every case. In C, forgetting an instruction is a bug at three in the morning; here it is a compile error. Connect it with the step by step slide: fetch, understand, do is exactly this line.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Act 5: Java</div>
+          <h2>Four chips, <em>no threads</em>.</h2>
+          <pre class="code">public void clock() {
+    <b class="now">ppu.clock();</b>                 <i>video moves on each dot</i>
+    if (cpuPhase == 0) {
+        apu.clock();             <i>sound, cartridge and CPU,</i>
+        mapper.clock();          <i>one step in every three</i>
+        cpu.clock();
+    }
+    cpuPhase = (cpuPhase + 1) % 3;
+}</pre>
+          <p class="sub">Called 5.4 million times per second of game.</p>
+          <aside class="notes">
+            2 min. A simplified version of the real method. Parts that move together seem to ask for one thread each, but agreeing on the time millions of times per second would cost more than their work. One loop, one fixed order, and everything becomes repeatable: the same input always gives the same picture. The hardest bug of the project was here: I did the read on the first cycle of the instruction, and the hardware does it on the last. Three cycles, nine dots, and the notice from the video was lost.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Act 5: Java</div>
+          <h2>92% of garbage, <em>one record</em>.</h2>
+          <pre class="code"><i>before</i>  record Operand(int address, boolean pageCrossed) {}
+        Operand operand = resolveAddress(mode);
+
+<i>now</i>     <b class="now">int address = resolveAddress(mode);</b>
+        return switch (mnemonic) {
+            case ADC -&gt; adc(address);
+            case AND -&gt; and(address);
+            ...</pre>
+          <p class="sub">Measured with JFR. One object per instruction, hundreds of thousands a second.</p>
+          <aside class="notes">
+            2 min. The record was pretty and expensive in the hottest path of the program. JFR showed it in a minute. The switch over an enum brought a gift: the compiler complains if an instruction is missing. To be sure nothing changed, I compared picture, sound and cycles of 279 ROMs, bit by bit.
+          </aside>
+        </section>
+
+        <section data-machine="bits">
+          <div class="kicker">Act 5: Java</div>
+          <h2>The same <em>.class</em>, three homes.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">6x</span>
+              <span class="label">the speed of the console on the JVM: the JIT learns while it plays</span>
+            </div>
+            <div class="stat">
+              <span class="figure">0.01 s</span>
+              <span class="label">for the native binary to start and emulate a frame. On the JVM, 0.2 s</span>
+            </div>
+            <div class="stat">
+              <span class="figure" data-speed>?</span>
+              <span class="label">here in the browser, on this computer, now</span>
+            </div>
+          </div>
+          <div class="keys">
+            <button type="button" data-action="measure">measure now</button>
+          </div>
+          <aside class="notes">
+            3 min. Action: "measure now" runs the game without brakes for less than a second. Above 1x, it is playable. The JIT watches the program and optimizes for what it sees: between 340 and 450 frames per second depending on the game, against 230 to 330 for the plain native build. Native wins on startup, because it was born compiled, and gets about 1.3 times faster once it learns from a profile (PGO). Numbers from December 2026, median of several runs on a busy machine: measure again on the machine of the presentation before quoting them.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Act 5: Java</div>
+          <h2>Java calls C, <em>without writing C</em>.</h2>
+          <pre class="code">Linker linker = Linker.nativeLinker();
+SymbolLookup sdl = SymbolLookup.libraryLookup(
+        "libSDL3.so.0", Arena.global());
+
+MethodHandle present = linker.downcallHandle(
+        sdl.findOrThrow("SDL_RenderPresent"),
+        <b class="now">FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS)</b>);
+
+boolean ok = (boolean) present.invokeExact(renderer);</pre>
+          <p class="sub">Foreign Function &amp; Memory API, final since Java 22. No JNI.</p>
+          <aside class="notes">
+            2.5 min. This used to need a C file, a generated header and one binary per platform. Now the function signature is a Java value. The window, the sound, the gamepad and the shader of the emulator all go through here, to SDL3.
+          </aside>
+        </section>
+
+        <section class="shot">
+          <div class="kicker">The result</div>
+          <div class="shot-layout">
+            <div>
+              <h2>This is <em>SelfMat NES</em>.</h2>
+              <p class="sub">Java asked for every pixel. The old TV effect is a shader on the graphics card.</p>
+            </div>
+            <div class="screen">
+              <img src="../assets/selfmat-nes/library.png" alt="Game library of SelfMat NES" />
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. The game on the right is not a video: it is the emulator itself, running silently as a preview. The light on the wall is the color that dominates the game screen at that moment.
+          </aside>
+        </section>
+
+        <section class="bonus">
+          <div class="kicker">Live</div>
+          <h2>Now, <em>play</em>.</h2>
+          <p class="sub">The same code, on the JVM and then as a native binary.</p>
+          <div class="steps">
+            <span class="now">open the folder</span>
+            <span class="arrow">&rarr;</span>
+            <span>play</span>
+            <span class="arrow">&rarr;</span>
+            <span>turn off the CRT</span>
+            <span class="arrow">&rarr;</span>
+            <span>switch to native</span>
+          </div>
+          <aside class="notes">
+            5 min. Homebrew only. Open the folder, go through the previews, play for a minute with someone from the audience on the controller, switch the CRT off and on with C. Close it and open the native binary to show the difference in startup. Plan B: the recorded video.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">The proof</div>
+          <h2>How do you know it is <em>right</em>?</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>What helps</h3>
+              <ul>
+                <li>Test ROMs written by the community</li>
+                <li>279 ROMs compared bit by bit on each change</li>
+                <li>Decades of documentation on NESdev</li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>What still fails</h3>
+              <ul>
+                <li>The exact moment of the MMC3 interrupt</li>
+                <li>Picture and sound DMA at the same time</li>
+                <li>Saving progress with the cartridge battery</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Being honest here gives credit to everything else. The bit by bit test only says nothing changed, not that it is right; the test ROMs say that. Check this list before each presentation, because the project keeps moving.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">What you take home</div>
+          <h2>The machine is not <em>magic</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Everything is a number</h3>
+              <p>The reader decides if it is color, music or gravity.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Time rules</h3>
+              <p>Computing the jump was fast. Almost all of it was waiting for the right time.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Java fits everywhere</h3>
+              <p>A window, a native binary and even this slide. The same classes.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1.5 min. One sentence per card. Close with the invitation: pick a small machine and build it. CHIP-8 fits in a weekend and teaches the same loop.
+          </aside>
+        </section>
+
+        <section class="qa">
+          <div class="kicker">Questions</div>
+          <h2>Ask <em>anything</em>.</h2>
+          <ol>
+            <li>Why not one thread per chip?</li>
+            <li>Does garbage collection not break the sound?</li>
+            <li>Is emulation legal?</li>
+          </ol>
+          <aside class="notes">
+            Backup questions. 1: synchronizing millions of times a second costs more than the work of each chip. 2: the hot path no longer creates one object per instruction, and the sound has a queue that covers short pauses. 3: writing an emulator is one thing, distributing commercial games is another; the project ships no ROM, and I am not a lawyer.
+          </aside>
+        </section>
+
+        <section class="qr pair">
+          <div class="kicker">Take it home</div>
+          <h2>Now <em>you</em> break it.</h2>
+          <div class="qr-pair">
+            <div class="card">
+              <img src="../assets/qr-selfmat-nes.svg" alt="QR code to github.com/omatheusmesmo/SelfMat-NES-Emulator" />
+              <h3>The emulator, in Java</h3>
+              <span class="url">github.com/omatheusmesmo/SelfMat-NES-Emulator</span>
+            </div>
+            <div class="card">
+              <img src="../assets/qr-ebook.svg" alt="QR code to news.omatheusmesmo.dev/ebook" />
+              <h3>My free open source ebook</h3>
+              <span class="url">news.omatheusmesmo.dev/ebook</span>
+            </div>
+          </div>
+          <p class="sub">These slides, with the machine on: <code>talks.omatheusmesmo.dev</code></p>
+          <aside class="notes">
+            Leave it on screen during the questions. Left: the repository of the emulator; the list of what still fails is a great place to start contributing. Right: the ebook The Practical Guide to Open Source, in PT and EN, from the first commit to the community. The bridge: whoever wants to change the emulator and has never contributed starts there. Below: the slides, for those who want to break the machine at home. It needs a current browser, with WebAssembly GC; on a phone, touching the screen makes the chick jump.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <a href="../en.html">&larr; talks</a>
+      <span>A Computer Inside Java</span>
+      <span class="lang"><a href="./">PT</a><b>EN</b></span>
+      <button class="theme-switch" type="button" data-theme-toggle aria-label="Toggle light and dark theme"><span data-mode="dark">dark</span><span data-mode="light">light</span></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        hash: true,
+        slideNumber: "c/t",
+        transition: "fade",
+        transitionSpeed: "fast",
+        plugins: [RevealNotes],
+      });
+    </script>
+    <script src="../assets/live-machine.js"></script>
+  </body>
+</html>

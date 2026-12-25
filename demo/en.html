@@ -140,6 +140,21 @@ public List&lt;Order&gt; orders()
           <aside class="notes">One image per theme. Only sample data in the capture.</aside>
         </section>
 
+        <section data-machine="play">
+          <div class="kicker">The live machine</div>
+          <div class="lab">
+            <div>
+              <h2>A computer, <em>switched on</em>.</h2>
+              <p class="sub">An NES in Java inside the slide. Click the screen to play.</p>
+              <ul class="bytes">
+                <li data-byte="SKY_COLOR"><span>color of the sky</span></li>
+              </ul>
+            </div>
+            <div class="crt"><canvas data-screen width="256" height="240"></canvas></div>
+          </div>
+          <aside class="notes">Needs assets/live-machine.js after Reveal.initialize. The attributes are in AGENTS.md.</aside>
+        </section>
+
         <!-- QR: text on the left, code on the right. Swap assets/qr-links.svg for your QR and the .url for your address -->
         <section class="qr">
           <div class="kicker">Take-home</div>
@@ -196,5 +211,6 @@ public List&lt;Order&gt; orders()
         plugins: [RevealNotes],
       });
     </script>
+    <script src="../assets/live-machine.js"></script>
   </body>
 </html>
