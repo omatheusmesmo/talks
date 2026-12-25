@@ -143,6 +143,8 @@ index links it to the EN deck.
 2. Edit both `index.html` and `en.html` inside it.
 3. Prepend an entry to the `TALKS` array in `assets/talks.js`, with `title` and `summary` in both
    languages.
+4. Update the `og:` tags in the `<head>` of both files. Networks do not run JavaScript, so these tags are
+   written by hand in each page, and their pictures live in `assets/share/`.
 
 `demo/` is the canonical template and doubles as the POC that navigation works. Keep it in sync with
 the class vocabulary: when you add a layout to `deck.css`, demonstrate it in `demo/`.

@@ -20,6 +20,7 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 │   ├── qlawkus/        # console screenshots, one dark and one light each
 │   ├── selfmat-nes/    # the live machine (Java in WebAssembly), its game and an emulator screenshot
 │   ├── qr-mutation-testing.svg  # QR code to the Quarkus Mutation Testing repository
+│   ├── share/          # pictures shown when a page or a talk is shared, 1200x630
 │   └── *.jpg           # speaker photos
 ├── demo/               # template: starting point for a new talk
 │   ├── index.html      # PT
@@ -54,6 +55,9 @@ the two. The home page is bilingual the same way: `index.html` (PT) and `en.html
 2. Edit `my-new-talk/index.html` (PT) and `my-new-talk/en.html` (EN).
 3. Register the entry in the `TALKS` array in `assets/talks.js`, at the top of the list, with `title`
    and `summary` in both languages.
+4. In both files, change the `og:` tags in `<head>` (address, title, description and picture). They are what
+   LinkedIn, X and WhatsApp show when someone shares the talk. The pictures are `assets/share/<slug>-pt.png` and
+   `<slug>-en.png`, 1200x630; until they exist, keep `talks-pt.png` and `talks-en.png`.
 
 The theme lives in `assets/deck.css`, so a new deck inherits the same visual identity for free.
 
