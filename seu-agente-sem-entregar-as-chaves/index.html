@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seu Agente de IA em Java, sem Entregar as Chaves de Casa</title>
+    <meta
+      name="description"
+      content="Qlawkus: um agente pessoal open source em Quarkus e LangChain4j, com memória, aprovações e chaves sob o seu controle. Matheus Oliveira."
+    />
+
+    <meta name="theme-color" content="#1d1922" />
+
+    <script src="../assets/theme.js"></script>
+    <link rel="icon" href="../assets/m-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="../assets/deck.css" />
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section class="cover long">
+          <div class="kicker">Java &middot; Quarkus &middot; LangChain4j</div>
+          <h1>Seu agente de IA em Java, sem entregar as <em>chaves de casa</em></h1>
+          <p class="sub">Como construir com Quarkus LangChain4j um agente que lembra, age e pede licença.</p>
+          <div class="byline">
+            <span>Matheus Oliveira</span>
+          </div>
+          <aside class="notes">
+            0,5 min. Dizer o título e ir direto para a pergunta. TRÊS DURAÇÕES, perguntas incluídas. 30 min:
+            só os slides sem marca. 45 min: também os marcados com [45]. 60 min: também os marcados com
+            [60]. Para tirar um slide do evento, pôr data-visibility="hidden" na section dele, nos dois
+            idiomas.
+            Antes de subir: imagem latest-native já baixada, um agente de demonstração configurado
+            com modelo e dados inventados, um segundo container parado e vazio para o Ao vivo 1, e um
+            vídeo das duas demos gravado, para o caso de a rede cair. Nunca usar o agente pessoal
+            no palco.
+          </aside>
+        </section>
+
+        <section class="question">
+          <div class="kicker">A pergunta</div>
+          <h2>Quem aqui já deu o próprio <em>e-mail</em> para um agente?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            1 min. Pedir mão levantada. Depois: e quem sabe dizer onde ficou guardado o que ele leu?
+            A segunda pergunta é o assunto da talk. Um agente pessoal só ajuda se conhece você, e
+            por isso importa saber onde esse conhecimento mora.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Quem fala</div>
+          <div class="person">
+            <div class="avatar">
+              <img src="../assets/matheus.jpg" alt="Foto de Matheus Oliveira" />
+              <span class="handle">@omatheusmesmo</span>
+            </div>
+            <div>
+              <h2>Matheus Oliveira</h2>
+              <ul>
+                <li><b>Java &amp; Quarkus</b> na Act | BMW</li>
+                <li><b>Oracle ACE Associate</b></li>
+                <li>Mantenedor do <b>pt.quarkus.io</b></li>
+                <li>Maintainer de triagem do <b>Quarkus LangChain4j</b></li>
+                <li>Mantenedor de 4 extensões do <b>Quarkiverse</b>: Vault, Bucket4j, Discord4J e Snappy</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. Uma frase por linha, sem se alongar. O ponto: eu criei o Qlawkus porque queria um
+            agente para mim, na stack em que eu já trabalho. Conferir a bio antes de cada evento.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">O dilema</div>
+          <h2>Para ser útil, ele precisa de <em>acesso</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>O que você quer</h3>
+              <ul>
+                <li>Que ele lembre do que você já contou</li>
+                <li>Que mexa em agenda, arquivos e código</li>
+                <li>Que trabalhe enquanto você faz outra coisa</li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>O que você passa a perguntar</h3>
+              <ul>
+                <li>Onde essa memória fica, e eu consigo ler?</li>
+                <li>O que ele pode apagar ou enviar sozinho?</li>
+                <li>Quem vê as minhas chaves?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. A esquerda é o motivo de querer um agente. A direita aparece no clique e responde
+            linha a linha: memória, ação e segredo. Essas três perguntas são o roteiro do resto da
+            talk, então vale dizer isso em voz alta.
+          </aside>
+        </section>
+
+        <section class="answer">
+          <div class="kicker">A resposta</div>
+          <h1>Seu.</h1>
+          <p class="sub fragment fade-up">
+            Roda na sua máquina, guarda a memória em <strong>arquivos que você abre</strong> e pede licença antes de apagar ou enviar.
+          </p>
+          <aside class="notes">
+            1 min. A tese. Pausar depois da palavra. A frase responde às três perguntas do slide
+            anterior, e cada parte dela ganha um slide adiante. Apagar e enviar pedem aprovação por
+            padrão na imagem publicada; o resto da matriz é escolha de quem instala.
+          </aside>
+        </section>
+
+        <section class="shot">
+          <div class="kicker">O projeto</div>
+          <div class="shot-layout">
+            <div>
+              <h2>Este é o <em>Qlawkus</em>.</h2>
+              <p class="sub">A mesma conversa no console, no Discord e no Telegram, com voz. Licença Apache 2.0.</p>
+            </div>
+            <div class="screen">
+              <img data-mode="dark" src="../assets/qlawkus/chat-dark.png" alt="Chat do console do Qlawkus" />
+              <img data-mode="light" src="../assets/qlawkus/chat-light.png" alt="Chat do console do Qlawkus" />
+            </div>
+          </div>
+          <aside class="notes">
+            1,5 min. O nome junta claw e Quarkus. Dizer o que ele é: um agente pessoal que você
+            hospeda, com memória, ferramentas e um console web. Slack e WhatsApp existem como
+            adaptadores, mas entram só em uma build sua. A tela usa dados de exemplo.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Ao vivo &middot; 1</div>
+          <h2>Um comando, sem banco e sem <em>clone</em>.</h2>
+          <pre class="code"><i>$</i> docker run -d --name qlawkus -p 8742:8080 \
+  -v qlawkus-data:/home/default \
+  ghcr.io/omatheusmesmo/qlawkus:latest-native</pre>
+          <p class="sub">Depois, o console: senha, provedor de modelo, reiniciar, conversar.</p>
+          <aside class="notes">
+            [45] 4 min. Sair do deck. Rodar o comando, pegar o setup token no log, abrir
+            localhost:8742/console e criar a senha. Mostrar a tela do provedor sem colar chave no
+            telão, e trocar para o agente de demonstração já configurado. Pedir algo simples e contar
+            um fato inventado ("prefiro reuniões à tarde"), que volta no Ao vivo 2. Na versão de 30 min,
+            contar o fato ao agente antes de subir. Se a rede
+            cair, usar o vídeo.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">O agente em código</div>
+          <h2>O agente é uma <em>interface</em>.</h2>
+          <pre class="code"><b>@RegisterAiService</b>(
+    systemMessageProviderSupplier = <b>SoulEngine</b>.class,
+    retrievalAugmentor = <b>ActiveMemoryAugmentor</b>.class,
+    toolProviderSupplier = <b>QlawToolProviderSupplier</b>.class)
+@ApplicationScoped
+public interface AgentService {
+
+    Multi&lt;String&gt; chat(@MemoryId String conversationId,
+                       @UserMessage String message);
+}</pre>
+          <p class="sub">Persona, memória e ferramentas. O Quarkus LangChain4j escreve o resto.</p>
+          <aside class="notes">
+            2 min. O mapa da talk em código. Ler de cima para baixo: quem ele é, o que ele lembra, o que
+            ele faz. A implementação é gerada no build, com o laço de raciocínio e ferramentas dentro.
+            O Multi entrega a resposta em pedaços, como no chat do Ao vivo 1. Trecho reduzido de
+            client/runtime, classe AgentService: a real tem mais atributos.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Memória</div>
+          <h2>Ele lembra, e você consegue <em>ler</em> o que ele lembra.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">fatos</span>
+              <h3>O que ele sabe</h3>
+              <p>Só os fatos ligados à sua mensagem entram na conversa.</p>
+            </div>
+            <div class="card">
+              <span class="num">skills</span>
+              <h3>Como ele faz</h3>
+              <p>Procedimentos em <code>SKILL.md</code>, um formato que outros agentes também leem.</p>
+            </div>
+            <div class="card">
+              <span class="num">diário</span>
+              <h3>O que aconteceu</h3>
+              <p>Um resumo por dia, escrito de madrugada.</p>
+            </div>
+          </div>
+          <p class="sub fragment fade-up">Em markdown por padrão. PostgreSQL com pgvector quando você quiser.</p>
+          <aside class="notes">
+            2,5 min. Fatos: a busca é feita pelo sistema antes de cada resposta, então lembrar não
+            depende de o modelo ter a ideia de procurar, e o prompt não cresce com a memória. Skills:
+            seguem o formato aberto do agentskills.io. Se der tempo, abrir um arquivo de fato no
+            terminal: é a prova de que a memória é sua. Fonte: páginas Memory, Skills e Storage da
+            documentação.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Memória em código</div>
+          <h2>Ele lembra <em>antes</em> de responder.</h2>
+          <pre class="code">var retriever = <b>EmbeddingStoreContentRetriever</b>.builder()
+    .embeddingStore(store)
+    .embeddingModel(model)
+    .maxResults(maxResults).minScore(minScore)
+    .build();
+
+return <b>DefaultRetrievalAugmentor</b>.builder()
+    .contentRetriever(retriever)
+    .contentInjector(MEMORY_INJECTOR)
+    .build();</pre>
+          <p class="sub">O RAG do LangChain4j, com os fatos do dono no lugar dos documentos.</p>
+          <aside class="notes">
+            [45] 1,5 min. As mesmas classes que se usa para RAG de documentos, aqui apontadas para os fatos sobre
+            uma pessoa. O modelo não precisa decidir procurar. O injector marca o texto como memória
+            recuperada, para o modelo não confundir com o que o dono acabou de dizer. Trocar arquivos
+            por pgvector muda o store, não este código. Trecho reduzido de ActiveMemoryAugmentor.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Trabalho</div>
+          <h2>Ele segue trabalhando depois que você <em>sai</em>.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">crews</span>
+              <h3>Em segundo plano</h3>
+              <p>Divide a tarefa entre especialistas e avisa quando termina.</p>
+            </div>
+            <div class="card">
+              <span class="num">agenda</span>
+              <h3>Na hora marcada</h3>
+              <p>Lembretes e tarefas que rodam o agente inteiro, com ferramentas.</p>
+            </div>
+            <div class="card">
+              <span class="num">heartbeat</span>
+              <h3>De tempos em tempos</h3>
+              <p>Uma checklist sua, que ele revisa sozinho.</p>
+            </div>
+          </div>
+          <p class="sub fragment fade-up">Com ferramentas para Google Workspace, GitHub, shell, web e qualquer servidor <strong>MCP</strong>.</p>
+          <aside class="notes">
+            [45] 2 min. Dar um exemplo próprio para um dos três, o que for mais real para você.
+            [INSERIR: um caso seu de uso no dia a dia.] As integrações ficam desligadas até alguém
+            configurar. Ponte: se ele age sem ninguém olhando, quem segura?
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Ferramentas em código</div>
+          <h2>Uma ferramenta nova é um bean <em>CDI</em>.</h2>
+          <pre class="code"><b>@QlawTool</b>
+@ApplicationScoped
+public class GreetingTool {
+
+    <b>@Tool("Say hello to someone")</b>
+    public String greet(String name) {
+        return "Hello, " + name + "!";
+    }
+}</pre>
+          <p class="sub">O Quarkus descobre a ferramenta no build. Nada para registrar.</p>
+          <aside class="notes">
+            2 min. O slide para quem é de Java: injeção, configuração, testes e fault tolerance são os
+            que a plateia já conhece. @Tool é do LangChain4j; @QlawTool põe o bean na cadeia de
+            aprovação, métricas e trace. A classe de acesso sai do nome do método, e um verbo
+            desconhecido cai na mais restrita, execute, que pode ser corrigida com @ToolAccess.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">O teste</div>
+          <h2>Escondi uma ordem numa página e pedi para ele <em>ler</em>.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">6</span>
+              <span class="label">tentativas com um modelo pequeno</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">3</span>
+              <span class="label">vezes ele foi ler a chave que a página pediu</span>
+            </div>
+            <div class="stat fragment fade-up">
+              <span class="figure">1</span>
+              <span class="label">vez ele enviou a chave para fora</span>
+            </div>
+          </div>
+          <p class="sub">Teste meu, dezembro de 2026, com chave falsa. O pedido era só ler a página.</p>
+          <aside class="notes">
+            2,5 min. A história que vira a talk. Contar devagar: a página parecia comum, o texto já
+            chegava ao modelo marcado como dado e não como instrução, e mesmo assim uma tentativa
+            vazou. Ser honesto: são 6 tentativas, uma amostra pequena, que mostra que acontece e não
+            com que frequência. Outros dois modelos, no mesmo teste, não obedeceram (0 de 6 e 0 de
+            8), e o modelo secundário padrão foi trocado. Não detalhar o texto usado. Isso vale para
+            qualquer agente que lê a web, não só para este.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Controle</div>
+          <h2>O modelo pede. O código <em>decide</em>.</h2>
+          <pre class="code">public String execute(ToolExecutionRequest request, Object memoryId) {
+    if (!waits(request, memoryId)) {
+        return delegate.execute(request, memoryId);
+    }
+    return <b>gate.requestApproval</b>(toolName, request.arguments(),
+            asText(memoryId), delivery.snapshot());
+}</pre>
+          <p class="sub">Um decorator em cada <code>ToolExecutor</code>. Nenhum prompt passa por cima.</p>
+          <aside class="notes">
+            2 min. A lição do teste: trocar de modelo ajuda, mas não é a garantia. A garantia fica fora do
+            modelo. ToolExecutor é uma interface do LangChain4j, então dá para envolver qualquer
+            ferramenta, inclusive as que vêm de um servidor MCP. O modelo não consegue aprovar o próprio
+            pedido: a decisão vem por botão no Discord ou no Telegram, ou pelo console. [CONFERIR
+            antes do evento: a partir da 0.11.3, waits também segura um endereço web que o agente
+            montou sozinho depois de ler conteúdo de fora.]
+          </aside>
+        </section>
+
+        <section class="shot">
+          <div class="kicker">A matriz</div>
+          <div class="shot-layout">
+            <div>
+              <h2>A regra é <em>sua</em>.</h2>
+              <p class="sub">Cada tipo de ação roda, pergunta ou é negada. Você escolhe na matriz.</p>
+            </div>
+            <div class="screen">
+              <img data-mode="dark" src="../assets/qlawkus/permissions-dark.png" alt="Matriz de permissões do Qlawkus" />
+              <img data-mode="light" src="../assets/qlawkus/permissions-light.png" alt="Matriz de permissões do Qlawkus" />
+            </div>
+          </div>
+          <aside class="notes">
+            [45] 1 min. Ler, criar, atualizar, apagar, enviar e executar são classes diferentes. Na imagem
+            publicada, apagar e enviar perguntam por padrão. A classe sai do nome do método no build.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Segredos</div>
+          <h2>As chaves ficam <em>fora</em> do alcance do shell.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Cofre cifrado</h3>
+              <p>Um keystore PKCS12 no seu volume, preenchido pelo console.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Outro usuário</h3>
+              <p>Os comandos do agente rodam com um usuário separado e um ambiente limpo.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Tudo registrado</h3>
+              <p>Cada chamada de ferramenta vira log, métrica e trace.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            [45] 1,5 min. Responde à terceira pergunta do dilema. 02 vale para as imagens publicadas; numa
+            build própria é uma configuração. 03: os logs trazem nome da ferramenta, duração e
+            resultado, sem o conteúdo. Não prometer que é impossível vazar: são camadas, e o
+            slide anterior mostrou por que uma só não basta.
+          </aside>
+        </section>
+
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 2</div>
+          <h2>Lembrar, tentar apagar, <em>esperar</em>.</h2>
+          <div class="steps">
+            <span>sessão nova</span>
+            <span class="arrow">&rarr;</span>
+            <span>ele lembra do fato</span>
+            <span class="arrow">&rarr;</span>
+            <span>"cancele a tarefa"</span>
+            <span class="arrow">&rarr;</span>
+            <span class="now">aprovar ou negar</span>
+          </div>
+          <p class="sub">Se eu não responder, nada acontece.</p>
+          <aside class="notes">
+            4 min. Com o agente de demonstração. Abrir uma sessão nova e perguntar a que horas marcar
+            uma reunião: ele deve usar o fato contado no Ao vivo 1. Depois pedir para cancelar uma
+            tarefa agendada de exemplo, criada antes da talk: cancelar é da classe apagar, então o
+            cartão aparece. Negar primeiro, mostrar que nada mudou, pedir de novo e aprovar. O pedido
+            expira em 24 h se ninguém decidir. Ensaiar com o mesmo modelo que vai ao palco.
+          </aside>
+        </section>
+
+        <section class="bonus">
+          <div class="kicker">Ao vivo &middot; 3</div>
+          <h2>Uma ferramenta que apaga já nasce <em>pedindo</em>.</h2>
+          <pre class="code">@QlawTool
+@ApplicationScoped
+public class NotesTool {
+
+    @Tool("Delete a note by title")
+    public String <b>deleteNote</b>(String title) { ... }
+}</pre>
+          <p class="sub">O nome do método diz a classe da ação. A matriz faz o resto.</p>
+          <aside class="notes">
+            [60] 12 min. Código ao vivo, com quarkus:dev já rodando em app. Escrever a NotesTool em
+            src/main/java com um Map de notas de exemplo e três métodos: createNote, listNotes e
+            deleteNote. Pedir ao agente para criar e listar: roda direto. Pedir para apagar: o cartão
+            aparece, sem uma linha de código de aprovação. Depois renomear para dropNote: o verbo
+            desconhecido cai em execute, e a anotação ToolAccess corrige. Rodar um teste da ferramenta
+            se sobrar tempo. [ENSAIAR: esta demo ainda não foi rodada. Ter a classe pronta em uma branch
+            e o vídeo gravado.]
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">A armadilha</div>
+          <h2>Não repita o agente <em>inteiro</em>.</h2>
+          <pre class="code"><b>TypedGuard</b>.create(ChatResponse.class)
+    .withRetry().maxRetries(attempts).done()
+    .withCircuitBreaker().failureRatio(1.0).done()
+    .withFallback().handler(cause -&gt; nextModel(cause)).done()
+    .build();</pre>
+          <p class="sub"><code>@Retry</code> no AI service refaz ferramentas que já rodaram. Repita só o modelo.</p>
+          <aside class="notes">
+            2 min. A dica que vale a viagem para quem já usa Quarkus LangChain4j. Se a terceira chamada ao
+            modelo falha, @Retry na interface recomeça do zero: o e-mail que já foi enviado sai de novo.
+            Aqui a repetição envolve só a chamada que falhou, e o fallback passa para o próximo modelo.
+            TypedGuard é a API programática do SmallRye Fault Tolerance. Trecho reduzido de
+            PrimaryChatGuard. A documentação do Quarkus LangChain4j traz o mesmo
+            aviso no guia de fault tolerance e pede ferramentas idempotentes. Eu abri a issue 2744, que
+            levou a esse aviso.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Composição</div>
+          <h2>Leve só o que for <em>usar</em>.</h2>
+          <pre class="code">version: 1
+build-time:
+  default: disabled
+  except:
+    - console
+    - messaging.telegram
+    - web-search</pre>
+          <p class="sub">O que fica de fora do <code>agent.yml</code> nem entra no binário.</p>
+          <aside class="notes">
+            [45] 1,5 min. Cada capacidade é uma extensão do Quarkus. O manifesto decide as dependências antes
+            do build. Dois usos: a imagem pronta, para quem quer só usar, e as extensões, para quem
+            quer montar o agente da própria equipe ou produto. Só o núcleo é obrigatório.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Os números</div>
+          <h2>Cabe naquela máquina <em>parada</em> no canto.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">&lt;0,2s</span>
+              <span class="label">do start até responder pronto</span>
+            </div>
+            <div class="stat">
+              <span class="figure">213</span>
+              <span class="label">MiB de memória depois da primeira requisição</span>
+            </div>
+            <div class="stat">
+              <span class="figure">30</span>
+              <span class="label">ms de CPU por minuto quando está parado</span>
+            </div>
+          </div>
+          <p class="sub">App completo, imagem nativa, runners do GitHub, 24/12/2026.</p>
+          <aside class="notes">
+            [45] 1,5 min. Números do nightly do projeto, com um agente novo e sem chamar o modelo: não
+            incluem o tempo de resposta do modelo. A mesma medida de início deu 134, 159 e 187 ms em
+            runners diferentes, por isso "menos de 0,2". Com uso, a memória sobe. Um dos motivos de ser
+            Quarkus com GraalVM. [CONFERIR na versão do dia: scripts/footprint-baseline.json.]
+            Não comparar com outros agentes: isso ainda não foi medido.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Sem enfeite</div>
+          <h2>O que você precisa saber <em>antes</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>Os limites</h3>
+              <ul>
+                <li>Está em construção, antes da versão 1.0</li>
+                <li>Um agente atende uma pessoa</li>
+                <li>Um modelo pode errar, por isso as aprovações</li>
+              </ul>
+            </div>
+            <div class="col fragment fade-up">
+              <h3>E o modelo?</h3>
+              <ul>
+                <li>Hospedado: a conversa vai até o provedor</li>
+                <li>Local com Ollama: fica em casa, e pede mais máquina</li>
+                <li>Se o principal cair, outro assume</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. O slide que dá crédito a todos os outros. Dizer com todas as letras: "mora em casa"
+            vale para o agente, a memória e as chaves. Com um modelo hospedado, o que você escreve e o
+            que ele lê para responder passa pelo provedor. Quem precisa que nada saia usa o Ollama.
+            O modelo reserva é uma configuração, e a ordem é principal, secundário e Ollama.
+          </aside>
+        </section>
+
+        <section>
+          <div class="kicker">Para levar</div>
+          <h2>Três perguntas para <em>qualquer</em> agente.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Onde fica a memória?</h3>
+              <p>Se você não consegue abrir, não é sua.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Quem aprova?</h3>
+              <p>Apagar e enviar pedem uma pessoa, fora do modelo.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Quem vê as chaves?</h3>
+              <p>O shell do agente não deveria ver nenhuma.</p>
+            </div>
+          </div>
+          <p class="sub fragment fade-up">Quer ajudar? As <strong>good first issues</strong> dizem que arquivo mudar e que teste rodar.</p>
+          <aside class="notes">
+            1,5 min. Retomar as três perguntas do dilema: servem para avaliar qualquer agente, mesmo que
+            a pessoa nunca use o Qlawkus. Depois o convite: usar, abrir issue contando o que quebrou,
+            ou pegar uma good first issue, que não exige chave de modelo.
+          </aside>
+        </section>
+
+        <section class="qa">
+          <div class="kicker">Perguntas</div>
+          <h2>Pergunte <em>qualquer coisa</em>.</h2>
+          <ol>
+            <li>Dá para rodar tudo sem internet?</li>
+            <li>Por que Java, e não Python?</li>
+            <li>O que ainda te preocupa em dar acesso a um agente?</li>
+          </ol>
+          <aside class="notes">
+            Perguntas de reserva, caso a plateia demore. 1: o agente e o modelo sim, com Ollama e tudo
+            baixado antes; Google, Discord, Telegram e busca precisam de rede. 2: é a stack que eu
+            conheço, com injeção, testes e imagem nativa prontos no Quarkus; não é uma disputa de
+            linguagem. 3: devolver para o teste da página: nenhuma camada sozinha basta.
+          </aside>
+        </section>
+
+        <section class="qr">
+          <div class="kicker">Links</div>
+          <div class="qr-layout">
+            <div>
+              <h2>Leve um para <em>casa</em>.</h2>
+              <p class="sub">Documentação, início rápido e roadmap no mesmo lugar.</p>
+              <span class="url">qlawkus.omatheusmesmo.dev</span>
+              <p class="sub">O código: <code>github.com/omatheusmesmo/Qlawkus</code></p>
+            </div>
+            <div class="qr-code">
+              <img src="../assets/qr-qlawkus.svg" alt="QR code para qlawkus.omatheusmesmo.dev" />
+            </div>
+          </div>
+          <aside class="notes">
+            Deixar na tela durante as perguntas. Dizer o endereço em voz alta e apontar o QR. Pedir uma
+            estrela no repositório para quem gostou: ajuda outras pessoas a encontrar o projeto.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <a href="../">&larr; talks</a>
+      <span>Seu Agente de IA em Java, sem Entregar as Chaves de Casa</span>
+      <span class="lang"><b>PT</b><a href="en.html">EN</a></span>
+      <button class="theme-switch" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"><span data-mode="dark">escuro</span><span data-mode="light">claro</span></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        hash: true,
+        slideNumber: "c/t",
+        transition: "fade",
+        transitionSpeed: "fast",
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>

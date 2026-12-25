@@ -16,9 +16,13 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 │   ├── theme.js        # light/dark switch (system default, saved choice, T key in decks)
 │   ├── fonts/          # Recursive, self-hosted (the only typeface)
 │   ├── m-mark.svg      # favicon
-│   ├── qr-links.svg    # QR code for the closing slide
+│   ├── qr-*.svg        # QR codes for the closing slides
+│   ├── qlawkus/        # console screenshots, one dark and one light each
 │   └── *.jpg           # speaker photos
 ├── demo/               # template: starting point for a new talk
+│   ├── index.html      # PT
+│   └── en.html         # EN
+├── seu-agente-sem-entregar-as-chaves/  # Seu Agente de IA em Java, sem Entregar as Chaves de Casa (Matheus Oliveira)
 │   ├── index.html      # PT
 │   └── en.html         # EN
 ├── o-poder-do-foco/    # O Poder do Foco (Matheus Oliveira / Luiz Real)

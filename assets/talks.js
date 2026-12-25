@@ -1,5 +1,18 @@
 const TALKS = [
   {
+    slug: "seu-agente-sem-entregar-as-chaves",
+    date: "2026",
+    title: {
+      pt: "Seu Agente de IA em Java, sem Entregar as Chaves de Casa",
+      en: "Your Own AI Agent in Java, Without Handing Over the House Keys",
+    },
+    summary: {
+      pt: "Como construir um agente pessoal com Quarkus LangChain4j: memória, ferramentas e aprovações, no código do Qlawkus, e o que aconteceu quando escondi uma ordem numa página.",
+      en: "How to build a personal agent with Quarkus LangChain4j: memory, tools and approvals, in the code of Qlawkus, and what happened when I hid an order in a page.",
+    },
+    speakers: "Matheus Oliveira",
+  },
+  {
     slug: "um-legado-um-agente",
     date: "2026",
     title: { pt: "Um Legado, um Agente, uma Prova", en: "One Legacy App, One Agent, One Proof" },

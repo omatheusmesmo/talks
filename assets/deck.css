@@ -179,6 +179,12 @@ body {
   max-width: 13ch;
 }
 
+/* Título que passa de seis palavras */
+.cover.long h1 {
+  font-size: 78px;
+  max-width: 17ch;
+}
+
 .cover .sub {
   font-size: 28px;
   margin-top: 32px;
@@ -643,6 +649,82 @@ body {
 
 .reveal .slide-number a {
   text-decoration: none;
+}
+
+/* ---------- Bloco de código e saída de terminal ---------- */
+
+.reveal pre.code {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 40px 0 0;
+  padding: 24px 28px;
+  font-family: var(--font);
+  font-variation-settings: var(--var-mono);
+  font-size: 23px;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre;
+  color: var(--soft);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+/* b é o que importa ler, .now é o destaque crema do slide, i é o prompt menta */
+.reveal pre.code b {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.reveal pre.code b.now {
+  color: var(--crema);
+}
+
+.reveal pre.code i {
+  font-style: normal;
+  color: var(--mint);
+}
+
+/* Dentro de uma coluna, a caixa já é a da coluna */
+.reveal .duo pre.code {
+  margin: 0;
+  padding: 6px 0 0;
+  font-size: 20px;
+  background: none;
+  border: 0;
+}
+
+.reveal pre.code + .sub {
+  margin-top: 28px;
+  max-width: none;
+}
+
+/* ---------- Captura de tela: texto à esquerda, a tela do tema atual à direita ---------- */
+
+.shot .shot-layout {
+  display: grid;
+  grid-template-columns: 1fr 660px;
+  gap: 48px;
+  align-items: center;
+}
+
+.shot h2 {
+  font-size: 52px;
+}
+
+.shot .screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+:root:not([data-theme="light"]) .shot .screen img[data-mode="light"],
+:root[data-theme="light"] .shot .screen img[data-mode="dark"] {
+  display: none;
 }
 
 /* ==========================================================================
