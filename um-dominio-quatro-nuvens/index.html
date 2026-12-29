@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Um Domínio, Quatro Nuvens, Nenhuma Conta</title>
+    <meta
+      name="description"
+      content="Arquitetura hexagonal com Quarkus em AWS, Azure, Google Cloud e Oracle Cloud: um domínio, um contrato de testes e os emuladores do Floci. Matheus Oliveira."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="omatheusmesmo" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://talks.omatheusmesmo.dev/um-dominio-quatro-nuvens/" />
+    <meta property="og:title" content="Um Domínio, Quatro Nuvens, Nenhuma Conta" />
+    <meta property="og:description" content="Arquitetura hexagonal com Quarkus em AWS, Azure, Google Cloud e Oracle Cloud: um domínio, um contrato de testes e os emuladores do Floci. Matheus Oliveira." />
+    <meta property="og:image" content="https://talks.omatheusmesmo.dev/assets/share/um-dominio-quatro-nuvens-pt.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Um Domínio, Quatro Nuvens, Nenhuma Conta" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@omatheusmesmo_" />
+    <meta name="twitter:creator" content="@omatheusmesmo_" />
+
+    <meta name="theme-color" content="#1d1922" />
+
+    <script src="../assets/theme.js"></script>
+    <link rel="icon" href="../assets/m-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+    <link rel="stylesheet" href="../assets/deck.css" />
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section class="cover wide long">
+          <div class="kicker">Arquitetura hexagonal com Quarkus e Floci</div>
+          <h1>Um domínio, quatro nuvens, <em>nenhuma</em> conta</h1>
+          <p class="sub">O mesmo domínio em AWS, Azure, Google Cloud e Oracle Cloud, provado no seu notebook.</p>
+          <div class="byline">
+            <span>Matheus Oliveira</span>
+          </div>
+          <aside class="notes">
+            0,5 min. Dizer o título e a promessa: um domínio, quatro nuvens, e os testes que provam.
+            TEMPO. 45 min: tudo, com ao vivo (41 min), e sobram 3 ou 4 para perguntas. 30 min: pular
+            os slides marcados [45] e também o 17 e o 22, e mostrar as capturas no lugar do ao vivo
+            (28 min). Antes do evento, em demos/cloud/four-skies: make stage com rede, uma vez, para
+            baixar as imagens e as dependências.
+          </aside>
+        </section>
+        <section class="question">
+          <div class="kicker">A pergunta</div>
+          <h2>Se a sua empresa trocar de nuvem, o que você <em>reescreve</em>?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            1 min. Pedir mão levantada: quem usa uma nuvem só? Quem já trocou? Deixar claro que a
+            talk não vende multicloud. A pergunta serve para achar onde o código da nuvem se
+            misturou com a regra de negócio.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Quem fala</div>
+          <div class="person">
+            <div class="avatar">
+              <img src="../assets/matheus.jpg" alt="Foto de Matheus Oliveira" />
+              <span class="handle">@omatheusmesmo</span>
+            </div>
+            <div>
+              <h2>Matheus Oliveira</h2>
+              <ul>
+            <li><b>Java &amp; Quarkus</b> na Act | BMW</li>
+            <li><b>Oracle ACE Associate</b></li>
+            <li>Criador e mantenedor do <b>Quarkus Oracle Cloud</b> e do <b>Quarkus Mutation Testing</b></li>
+            <li>Mantenedor de outras extensões do <b>Quarkiverse</b> e do <b>pt.quarkus.io</b></li>
+          </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            0,5 min. Uma frase por linha. Dizer que a extensão da Oracle usada na demo é minha.
+            Conferir a bio antes de cada evento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">A aplicação</div>
+          <h2>Um recibo sobe, espera e é <em>revisado</em>.</h2>
+          <div class="steps">
+          <span>pede uma URL</span>
+          <span class="arrow">&rarr;</span>
+          <span>envia o arquivo</span>
+          <span class="arrow">&rarr;</span>
+          <span>entra na fila</span>
+          <span class="arrow">&rarr;</span>
+          <span class="now">worker confere</span>
+          <span class="arrow">&rarr;</span>
+          <span>aprovado</span>
+          </div>
+          <p class="sub">Um bucket e uma fila. O arquivo vai <strong>direto</strong> para a nuvem, sem passar pela aplicação.</p>
+          <aside class="notes">
+            1,5 min. É pequena de propósito: armazenamento e fila são o que quase todo sistema usa,
+            e as quatro nuvens têm os dois. A URL é assinada, então o navegador envia sem ter
+            credencial.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">A arquitetura</div>
+          <h2>A regra no centro. A nuvem na <em>borda</em>.</h2>
+          <pre class="code"><b class="now">core</b>       regras e ports, <b>zero dependências</b>
+web        REST e worker, iguais nas quatro
+contract   o que todo adapter precisa cumprir
+
+<b>aws</b>        S3               SQS
+<b>azure</b>      Blob Storage     Queue Storage
+<b>gcp</b>        Cloud Storage    Pub/Sub
+<b>oci</b>        Object Storage   Queue</pre>
+          <aside class="notes">
+            2 min. Hexagonal em uma frase: o domínio diz do que precisa, e quem está fora se adapta.
+            Os módulos são do Maven, então a regra é do compilador: o core não enxerga nenhum SDK. A
+            nuvem é escolhida no build, e cada aplicação leva só o SDK dela.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Port</div>
+          <h2>O domínio pede. Não sabe a <em>quem</em>.</h2>
+          <pre class="code">public interface <b class="now">ReceiptStore</b> {
+
+    <b>SignedRequest</b> allowUpload(ReceiptId id, ReceiptFormat format,
+            Duration validity);
+
+    SignedRequest allowDownload(ReceiptId id, Duration validity);
+
+    boolean storeIfAbsent(ReceiptId id, ReceiptFile file);
+
+    Optional&lt;ReceiptFile&gt; find(ReceiptId id);
+}</pre>
+          <aside class="notes">
+            1,5 min. Nenhum nome de nuvem: não tem bucket, blob nem presigned. O port fala a língua
+            do negócio, permitir um envio. Guardar o SignedRequest, ele volta daqui a pouco. No
+            slide falta o delete, para caber.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Caso de uso</div>
+          <h2>A regra cabe numa <em>tela</em>.</h2>
+          <pre class="code">public boolean reviewNext() {
+    Optional&lt;ReceiptJob&gt; next = <b>jobs</b>.take(lease);
+    next.ifPresent(job -&gt; {
+        <b>reviews</b>.record(new Review(job.receipt(),
+                <b class="now">verdict(job.receipt())</b>, job.attempt()));
+        job.done();
+    });
+    return next.isPresent();
+}</pre>
+          <aside class="notes">
+            1,5 min. É a classe ReviewDesk, Java puro, sem anotação. Pega um job, confere se o
+            arquivo é o que diz ser, guarda o resultado e só então termina o job. A ordem importa:
+            se cair no meio, o job volta. O teste desta classe roda em milissegundos, com um mapa no
+            lugar da nuvem.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Adapters</div>
+          <h2>Uma pergunta, duas <em>respostas</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>AWS</h3>
+              <pre class="code">return signed(
+  <b class="now">presigner</b>.presignPutObject(p -&gt; p
+    .signatureDuration(validity)
+    .putObjectRequest(put -&gt; put
+      .bucket(bucket)
+      .key(id.toString())
+      .contentType(
+        format.mediaType()))));</pre>
+            </div>
+            <div class="col">
+              <h3>Oracle Cloud</h3>
+              <pre class="code">objects.<b class="now">createPreauthenticatedRequest</b>(
+  CreatePreauthenticatedRequest...
+    .objectName(id.toString())
+    .accessType(ObjectWrite)
+    .timeExpires(
+      Date.from(expiresAt))
+    .build());</pre>
+            </div>
+          </div>
+          <p class="sub">A AWS assina <strong>no cliente</strong>, sem chamada. A Oracle cria um recurso <strong>no servidor</strong>.</p>
+          <aside class="notes">
+            2 min. O código está encurtado para caber. A diferença não é de sintaxe: na Oracle cada
+            URL custa uma chamada de rede e pode ser revogada. O port esconde isso, mas quem cuida
+            de latência precisa saber.
+          </aside>
+        </section>
+        <section class="answer">
+          <div class="kicker">O que falta</div>
+          <h1>Contrato.</h1>
+          <p class="sub">Uma interface diz os <strong>métodos</strong>. Quem diz o <strong>comportamento</strong>?</p>
+          <aside class="notes">
+            1 min. O pivô da talk. Quatro classes que compilam não são quatro classes que fazem a
+            mesma coisa. O que acontece com uma URL vencida? E com um arquivo que já existe? O
+            compilador não responde.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O contrato</div>
+          <h2>Escrito uma vez. Cumprido <em>quatro</em>.</h2>
+          <pre class="code">@Test
+void aTakenJobIsHiddenUntilItsLeaseEnds() throws Exception {
+    jobs.publish(id);
+    await(id, SHORT.plusSeconds(2), Duration.ofSeconds(5));
+
+    assertThat(find(id, LONG, Duration.ofSeconds(1))).<b>isEmpty()</b>;
+    ReceiptJob again = await(id, LONG, Duration.ofSeconds(10));
+
+    assertThat(again.attempt()).<b class="now">isEqualTo(2)</b>;
+    again.done();
+}</pre>
+          <aside class="notes">
+            2 min. Ler em voz alta: publica, um worker pega, ninguém mais vê, e depois do prazo o
+            job volta como tentativa 2. São 12 testes de armazenamento e 8 de fila, numa classe
+            abstrata. O adapter só herda.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Quem herda</div>
+          <h2>Uma nuvem nova custa <em>uma</em> classe de teste.</h2>
+          <pre class="code">@QuarkusTest
+<b class="now">@QuarkusTestResource(FlociAws.class)</b>
+class S3ReceiptStoreTest extends <b>ReceiptStoreContract</b> {
+
+    @Override
+    protected Set&lt;String&gt; refusals() {
+        return Set.of("AccessDenied", "SignatureDoesNotMatch");
+    }
+}</pre>
+          <aside class="notes">
+            1,5 min. O único código por nuvem são os códigos de erro que ela documenta. Uma recusa
+            por outro motivo não conta, porque um erro qualquer faria o teste passar sem provar
+            nada. E a linha destacada puxa a próxima pergunta: onde isso roda?
+          </aside>
+        </section>
+        <section class="question">
+          <div class="kicker">O problema</div>
+          <h2>Quatro contas, quatro cartões, quatro <em>faturas</em>?</h2>
+          <div class="mark-q">?</div>
+          <aside class="notes">
+            0,5 min. Pausa curta. Testar com mock provaria só que o mock concorda comigo. Testar na
+            nuvem pede conta, rede, limpeza e segredo no CI.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Floci</div>
+          <h2>As quatro nuvens num <em>compose</em>.</h2>
+          <pre class="code">floci-aws:    { image: floci/floci:2.7.0,       ports: ["<b>4566</b>:4566"] }
+floci-azure:  { image: floci/floci-az:0.20.0,   ports: ["<b>4577</b>:4577"] }
+floci-gcp:    { image: floci/floci-gcp:0.16.0,  ports: ["<b>4588</b>:4588"] }
+floci-oci:    { image: floci/floci-oci:0.9.1,   ports: ["<b>4599</b>:4599"] }</pre>
+          <p class="sub">Emuladores <strong>open source</strong>. Uma porta por nuvem, os SDKs oficiais de sempre e nenhuma conta.</p>
+          <aside class="notes">
+            2 min. Apresentar o Floci: um projeto open source (MIT) com um emulador para cada nuvem.
+            Ele fala o protocolo da nuvem, então o SDK oficial não percebe a diferença. O compose do
+            slide está em formato curto, o arquivo real também liga a verificação de assinatura.
+            Conferir as versões antes do evento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Floci em números</div>
+          <h2>Cabe no <em>notebook</em>.</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="figure">4</span>
+              <span class="label">emuladores no ar ao mesmo tempo</span>
+            </div>
+            <div class="stat">
+              <span class="figure">170</span>
+              <span class="label">MB de memória, mais ou menos, os quatro somados</span>
+            </div>
+            <div class="stat">
+              <span class="figure">0</span>
+              <span class="label">contas, cartões e segredos no CI</span>
+            </div>
+          </div>
+          <p class="sub">Medido com <code>docker stats</code> na minha máquina, em 29/12/2026, com armazenamento e fila.</p>
+          <aside class="notes">
+            1 min. São binários nativos feitos com Quarkus, por isso sobem rápido e gastam pouco. É
+            a memória dos emuladores, sem as aplicações. Dizer que é uma medida, numa máquina só.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Floci no teste</div>
+          <h2>A aplicação só recebe um <em>endereço</em>.</h2>
+          <pre class="code">public class FlociGcp extends Emulator {
+
+    public FlociGcp() {
+        super("<b>floci/floci-gcp:0.16.0</b>", 4588, Map.of());
+    }
+
+    @Override
+    protected Map&lt;String, String&gt; configuration(String endpoint) {
+        return Map.of(
+                "quarkus.google.cloud.storage.host-override", <b class="now">endpoint</b>,
+                ...</pre>
+          <aside class="notes">
+            [45] 1,5 min. Emulator é uma classe pequena por cima do Testcontainers. O código de
+            produção não tem um if de emulador: muda a configuração, como em qualquer ambiente. O
+            Quarkus tem Dev Services para parte disso. Aqui eles estão desligados, para as quatro
+            nuvens funcionarem do mesmo jeito.
+          </aside>
+        </section>
+        <section class="shot wide">
+          <div class="kicker">Ao vivo</div>
+          <div class="shot-layout">
+            <div>
+              <h2>Um recibo, quatro <em>nuvens</em>.</h2>
+              <p class="sub">O mesmo cliente, sem SDK e sem credencial, contra as quatro aplicações.</p>
+            </div>
+            <div class="screen">
+              <img data-mode="dark" src="../assets/four-skies/deliver-dark.png" alt="Página da demo com o recibo entregue nas quatro nuvens" />
+              <img data-mode="light" src="../assets/four-skies/deliver-light.png" alt="Página da demo com o recibo entregue nas quatro nuvens" />
+            </div>
+          </div>
+          <aside class="notes">
+            3 min. Ao vivo: make stage, abrir localhost:8080 e apertar Send a receipt. Ler uma
+            coluna inteira e só depois comparar com as outras. Se falhar, a captura está no slide.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Onde elas discordam</div>
+          <h2>Uma <em>URL</em> não basta.</h2>
+          <pre class="code">public record <b class="now">SignedRequest</b>(String method, URI uri,
+        <b>Map&lt;String, String&gt; headers</b>, Instant expiresAt) {
+}</pre>
+          <p class="sub">A Azure recusa o envio sem <code>x-ms-blob-type</code>. Se o port devolvesse só a URL, o <strong>cliente</strong> teria que saber em qual nuvem está.</p>
+          <aside class="notes">
+            1,5 min. A lição de design da talk. A primeira versão de um port costuma ser o SDK da
+            primeira nuvem com outro nome. A segunda nuvem mostra o que vazou. Outra diferença: AWS
+            e Google põem o tipo do arquivo na assinatura, Azure e Oracle não.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O segundo port</div>
+          <h2>A fila, no que as quatro <em>garantem</em>.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>ReceiptJobs</h3>
+              <pre class="code">void publish(ReceiptId id);
+
+Optional&lt;ReceiptJob&gt;
+    take(<b class="now">Duration lease</b>);</pre>
+            </div>
+            <div class="col">
+              <h3>ReceiptJob</h3>
+              <pre class="code">ReceiptId receipt();
+int attempt();
+
+void <b>done</b>();
+void <b>giveBack</b>();</pre>
+            </div>
+          </div>
+          <p class="sub">Entrega pelo menos uma vez, em qualquer ordem, com cinco tentativas.</p>
+          <aside class="notes">
+            1,5 min. O port promete o mínimo que todas cumprem. Cinco porque o Pub/Sub não aceita
+            menos que isso no dead letter. Como o job pode chegar duas vezes, o domínio guarda só a
+            primeira revisão. Não prometer ordem nem exatamente uma vez.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">O adapter trabalha</div>
+          <h2>Sem dead letter? O adapter <em>resolve</em>.</h2>
+          <pre class="code">while (true) {
+    Optional&lt;QueueMessageItem&gt; message = queue
+            .receiveMessages(1, lease, null, Context.NONE)
+            .stream().findFirst();
+    if (message.isEmpty()
+            || message.get().getDequeueCount() &lt;= MAX_ATTEMPTS) {
+        return message.map(StorageQueueJob::new);
+    }
+    <b class="now">abandoned.sendMessage(message.get().getBody());</b>
+    new StorageQueueJob(message.get()).done();
+}</pre>
+          <aside class="notes">
+            [45] 2 min. É o Azure Queue Storage, não o Service Bus, que tem dead letter. As outras
+            três separam o job sozinhas. Aqui o adapter paga a diferença, e o domínio nunca fica
+            sabendo. É o melhor exemplo do que um adapter faz além de traduzir nomes.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Derrubar de propósito</div>
+          <h2>O port também é lugar de <em>falha</em>.</h2>
+          <pre class="code"><b class="now">@Decorator</b>
+@Priority(1)
+public class CrashingJobs implements ReceiptJobs {
+
+    public Optional&lt;ReceiptJob&gt; take(Duration lease) {
+        Optional&lt;ReceiptJob&gt; job = jobs.take(lease);
+        if (job.isPresent() &amp;&amp; <b>crashes.next()</b>) {
+            throw new IllegalStateException("the worker crashed ...");
+        }
+        return job;
+    }</pre>
+          <aside class="notes">
+            [45] 1,5 min. Um decorator do CDI envolve o port e perde o worker com o job na mão. Nem
+            o domínio nem o adapter sabem. O mesmo lugar serve para métrica, log e retry.
+          </aside>
+        </section>
+        <section class="shot wide">
+          <div class="kicker">Ao vivo</div>
+          <div class="shot-layout">
+            <div>
+              <h2>O worker caiu. O job <em>voltou</em>.</h2>
+              <p class="sub">Cinco segundos depois, cada fila entrega de novo: tentativa 2.</p>
+            </div>
+            <div class="screen">
+              <img data-mode="dark" src="../assets/four-skies/crash-dark.png" alt="Página da demo com a segunda tentativa nas quatro nuvens" />
+              <img data-mode="light" src="../assets/four-skies/crash-light.png" alt="Página da demo com a segunda tentativa nas quatro nuvens" />
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Ao vivo: Crash the worker. Enquanto espera, perguntar quem reentrega o job: a
+            aplicação ou a nuvem? É a nuvem, porque o prazo acabou. O prazo de 5 segundos é da demo,
+            o padrão é 30.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Um teste falhou</div>
+          <h2>Diferença, erro meu ou <em>gap</em>?</h2>
+          <div class="steps">
+          <span>documentação da nuvem</span>
+          <span class="arrow">&rarr;</span>
+          <span>documentação do emulador</span>
+          <span class="arrow">&rarr;</span>
+          <span>issues abertas</span>
+          <span class="arrow">&rarr;</span>
+          <span>reproduzir sem o meu código</span>
+          <span class="arrow">&rarr;</span>
+          <span class="now">reportar</span>
+          </div>
+          <p class="sub">Três nuvens passam e uma falha: isso é uma <strong>pergunta</strong>, ainda não é um bug.</p>
+          <aside class="notes">
+            1,5 min. O efeito extra do contrato: ele também testa os emuladores. Mas a maioria das
+            diferenças é real, ou é uma verificação que vem desligada por padrão. No Floci, a
+            assinatura na AWS e o modo strict na Azure são assim.
+          </aside>
+        </section>
+        <section class="shot wide">
+          <div class="kicker">Gap 1</div>
+          <div class="shot-layout">
+            <div>
+              <h2>Três recusam. Uma <em>aceita</em>.</h2>
+              <p class="sub">O floci-gcp ainda não confere a assinatura da URL. O Google confere.</p>
+            </div>
+            <div class="screen">
+              <img data-mode="dark" src="../assets/four-skies/hijack-dark.png" alt="Página da demo com o Google Cloud emulado aceitando a URL adulterada" />
+              <img data-mode="light" src="../assets/four-skies/hijack-light.png" alt="Página da demo com o Google Cloud emulado aceitando a URL adulterada" />
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Ao vivo: Hijack the URL. Troco o id do recibo dentro da URL assinada. O limite
+            está na documentação do floci-gcp e na issue 980. Falar com respeito: é um projeto
+            aberto que diz o que falta. Conferir a issue antes do evento, este slide tem prazo de
+            validade.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Gap 2</div>
+          <h2>Oito workers acharam uma <em>corrida</em>.</h2>
+          <pre class="code">floci-oci 0.9.1, 200 mensagens por rodada, só HTTP
+
+1 worker    5 rodadas, 1000 entregues, <b>nenhum erro</b>
+8 workers   respostas 500 desde a 1ª rodada
+            na 4ª rodada, a fila ficou <b class="now">ilegível</b></pre>
+          <p class="sub">Só a leitura usava lock. Publicar e apagar mexiam na mesma <code>ArrayList</code>.</p>
+          <aside class="notes">
+            2 min. Um teste com um worker nunca veria isso. O teste de contrato com 8 workers
+            falhou, e reproduzi com um script só de HTTP para tirar o meu código da suspeita. Medido
+            em 29/12/2026. É a issue 268 do floci-oci: conferir se já foi corrigida antes do evento.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Dívida com alarme</div>
+          <h2>Quando o gap fechar, o build <em>avisa</em>.</h2>
+          <pre class="code"><b class="now">@KnownGap</b>(test = "aDownloadPermissionCannotWrite",
+        reason = UNVERIFIED, issue = ISSUE)
+class CloudStorageReceiptStoreTest extends ReceiptStoreContract {
+
+<b>The emulator now passes this test, remove its @KnownGap</b></pre>
+          <p class="sub">Um <code>@Disabled</code> fica esquecido. Este <strong>quebra</strong> no dia em que deixa de ser verdade.</p>
+          <aside class="notes">
+            [45] 1,5 min. É uma extensão pequena do JUnit que inverte o resultado. A exceção são
+            corridas, que não aparecem em toda rodada: esse teste é pulado na versão fixada e roda
+            contra outra imagem com make test-oci IMAGE=...
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Sem maquiagem</div>
+          <h2>Quando <em>não</em> fazer isso.</h2>
+          <div class="duo">
+            <div class="col">
+              <h3>Ports custam</h3>
+              <ul>
+            <li>Uma nuvem só, sem regra para proteger: use o SDK direto</li>
+            <li>O port fica com o mínimo comum</li>
+            <li>Recurso exclusivo da nuvem pede outro port</li>
+          </ul>
+            </div>
+            <div class="col">
+              <h3>Emulador não prova</h3>
+              <ul>
+            <li>Permissões reais de IAM</li>
+            <li>Latência, cota e custo</li>
+            <li>Que a nuvem não mudou ontem</li>
+          </ul>
+            </div>
+          </div>
+          <aside class="notes">
+            2 min. Não pular, dá credibilidade. O valor do hexagonal aqui não é trocar de nuvem
+            amanhã: é testar a regra sem nuvem e saber onde o código dela mora. Antes de produção, o
+            mesmo contrato deve rodar uma vez contra a nuvem real. Eu não fiz isso nesta demo, dizer
+            com clareza.
+          </aside>
+        </section>
+        <section>
+          <div class="kicker">Para levar</div>
+          <h2>Comece por <em>um</em> port.</h2>
+          <div class="takeaways">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>Escreva o port</h3>
+              <p>Na língua do negócio, sem nome de serviço.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>Escreva o contrato</h3>
+              <p>Prazo, repetição, concorrência e recusa. O caminho feliz é o mais fácil.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>Rode no Floci</h3>
+              <p>No notebook e no CI. Achou uma diferença? Reporte.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            1 min. Voltar à pergunta do começo: o que você reescreve? Nesta demo, um módulo com dois
+            adapters. O domínio, o REST, o worker e os testes ficam.
+          </aside>
+        </section>
+        <section class="qa">
+          <div class="kicker">Perguntas</div>
+          <h2>Pergunte <em>qualquer coisa</em>.</h2>
+          <ol>
+            <li>Por que não usar uma biblioteca que já abstrai as nuvens?</li>
+            <li>Por que não Dev Services?</li>
+            <li>Isso roda na nuvem real?</li>
+          </ol>
+          <aside class="notes">
+            Perguntas de reserva. 1: pode, e ela vira um adapter; o port continua dizendo o que o
+            negócio precisa. 2: são ótimos no dia a dia; aqui eu queria as quatro nuvens iguais e
+            controle das versões dos emuladores. 3: a configuração é a mesma, muda o endereço e a
+            credencial, mas ainda não rodei o contrato nas nuvens reais.
+          </aside>
+        </section>
+        <section class="qr pair">
+          <div class="kicker">Links</div>
+          <h2>Rode hoje, <em>quebre</em> amanhã.</h2>
+          <div class="qr-pair">
+            <div class="card">
+              <img src="../assets/qr-demos.svg" alt="QR code para github.com/omatheusmesmo/demos" />
+              <h3>A demo: cloud/four-skies</h3>
+              <span class="url">github.com/omatheusmesmo/demos</span>
+            </div>
+            <div class="card">
+              <img src="../assets/qr-links.svg" alt="QR code para news.omatheusmesmo.dev/links" />
+              <h3>Meu guia gratuito de open source</h3>
+              <span class="url">news.omatheusmesmo.dev/links</span>
+            </div>
+          </div>
+          <p class="sub">Os emuladores: <code>floci.io</code></p>
+          <aside class="notes">
+            Deixar na tela durante as perguntas. Esquerda: a demo, com make test e make stage.
+            Direita: o Guia Prático de Open Source, em PT e EN. A ponte: um contrato como este acha
+            issues reais, e reportar bem é a primeira contribuição.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <a href="../">&larr; talks</a>
+      <span>Um Domínio, Quatro Nuvens, Nenhuma Conta</span>
+      <span class="lang"><b>PT</b><a href="en.html">EN</a></span>
+      <button class="theme-switch" type="button" data-theme-toggle aria-label="Alternar tema claro e escuro"><span data-mode="dark">escuro</span><span data-mode="light">claro</span></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        hash: true,
+        slideNumber: "c/t",
+        transition: "fade",
+        transitionSpeed: "fast",
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>

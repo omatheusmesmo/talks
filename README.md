@@ -18,11 +18,16 @@ site on GitHub Pages: <https://talks.omatheusmesmo.dev/>
 │   ├── m-mark.svg      # favicon
 │   ├── qr-*.svg        # QR codes for the closing slides
 │   ├── qlawkus/        # console screenshots, one dark and one light each
+│   ├── four-skies/     # captures of the four-skies demo, one dark and one light each
 │   ├── selfmat-nes/    # the live machine (Java in WebAssembly), its game and an emulator screenshot
 │   ├── qr-mutation-testing.svg  # QR code to the Quarkus Mutation Testing repository
+│   ├── qr-demos.svg    # QR code to the demos repository
 │   ├── share/          # pictures shown when a page or a talk is shared, 1200x630
 │   └── *.jpg           # speaker photos
 ├── demo/               # template: starting point for a new talk
+│   ├── index.html      # PT
+│   └── en.html         # EN
+├── um-dominio-quatro-nuvens/  # Um Domínio, Quatro Nuvens, Nenhuma Conta (Matheus Oliveira)
 │   ├── index.html      # PT
 │   └── en.html         # EN
 ├── um-computador-dentro-do-java/  # Um Computador Dentro do Java (Matheus Oliveira), com o computador em machine/

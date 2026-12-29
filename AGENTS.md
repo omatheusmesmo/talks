@@ -63,7 +63,7 @@ The class vocabulary a deck composes from:
 | `.stats` | div | three-figure proof, each `.stat` with a big `.figure` + `.label`; date the data in the `.sub` below |
 | `.code` | pre | code or terminal output, alone or inside a `.duo` column: `b` stands out, `b.now` is the crema highlight, `i` is the mint prompt |
 | `.qr` | section | closing take-home: `.qr-layout` with text and `.url` on the left, `.qr-code` with the SVG on the right |
-| `.shot` | section | screenshot slide: `.shot-layout` with text on the left and a `.screen` on the right, holding one `img` per theme (`data-mode="dark"` and `data-mode="light"`) |
+| `.shot` | section | screenshot slide: `.shot-layout` with text on the left and a `.screen` on the right, holding one `img` per theme (`data-mode="dark"` and `data-mode="light"`); `.shot.wide` puts the title on top and gives a wide capture the whole slide |
 | `.qr.pair` | section | closing with two destinations: a `.qr-pair` with two `.card`, each an SVG code, an `h3` and a `.url` |
 | `.bonus` | section | closing slide, uses `.steps` for the mono pipeline chips |
 | `.lab` | div | two columns for the live machine: text and controls on the left, a `.crt` screen on the right; `.wide` gives the room to the left column. See "The live machine" |

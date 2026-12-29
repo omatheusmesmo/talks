@@ -787,6 +787,27 @@ body {
   display: none;
 }
 
+/* A mesma captura quando ela é larga: o título em cima e a tela ocupando o slide */
+.shot.wide .shot-layout {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.shot.wide .screen {
+  justify-self: center;
+}
+
+.shot.wide .screen img {
+  width: auto;
+  max-width: 100%;
+  max-height: 400px;
+}
+
+.shot.wide .sub {
+  max-width: none;
+  margin-top: 14px;
+}
+
 /* ==========================================================================
    Camada TUI: cada slide é um painel de terminal, com o título na borda,
    e o rodapé vira a barra de status do tmux. Só CSS: nenhum deck muda.
