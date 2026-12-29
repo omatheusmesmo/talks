@@ -1,5 +1,15 @@
 const TALKS = [
   {
+    slug: "um-dominio-quatro-nuvens",
+    date: "2026",
+    title: { pt: "Um Domínio, Quatro Nuvens, Nenhuma Conta", en: "One Domain, Four Clouds, No Account" },
+    summary: {
+      pt: "Arquitetura hexagonal com Quarkus em AWS, Azure, Google Cloud e Oracle Cloud. Um domínio em Java puro, um contrato de testes que as quatro cumprem no Floci, e o que ele achou quando elas discordaram.",
+      en: "Hexagonal architecture with Quarkus on AWS, Azure, Google Cloud and Oracle Cloud. One domain in plain Java, one test contract that the four keep on Floci, and what it found when they disagreed.",
+    },
+    speakers: "Matheus Oliveira",
+  },
+  {
     slug: "um-computador-dentro-do-java",
     date: "2026",
     title: { pt: "Um Computador Dentro do Java", en: "A Computer Inside Java" },
